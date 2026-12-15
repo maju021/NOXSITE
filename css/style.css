@@ -2521,3 +2521,80 @@ footer:not(.nox-footer) {
     box-shadow: 0 0 12px rgba(183,122,255,0.25);
     transform: translateY(-3px);
 }
+
+/* =========================================
+   NOX / MOBILE NAVIGATION REFINEMENT
+   Shared navigation for all inner pages
+========================================= */
+@media (max-width: 1000px) {
+    body {
+        padding-bottom: 78px;
+    }
+
+    header nav {
+        display: flex !important;
+        position: fixed;
+        inset: auto 0 0;
+        width: 100%;
+        min-height: 66px;
+        justify-content: space-around;
+        align-items: center;
+        gap: 5px;
+        padding: 8px max(8px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+        background: rgba(5, 4, 7, .96);
+        border-top: 1px solid rgba(192, 132, 252, .18);
+        border-bottom: 0;
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        z-index: 300;
+    }
+
+    header nav a {
+        flex: 1;
+        text-align: center;
+        white-space: nowrap;
+        font-size: 11px;
+        padding: 10px 2px;
+    }
+
+    header nav a::after {
+        bottom: 3px;
+        right: 25%;
+        width: 0;
+    }
+
+    header nav a:hover::after,
+    header nav a.on::after,
+    header nav a.active::after {
+        width: 50%;
+    }
+
+    header .btn {
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 600px) {
+    header .w {
+        gap: 10px;
+    }
+
+    header .btn {
+        padding: 9px 12px;
+        font-size: 11px;
+    }
+
+    header nav {
+        min-height: 62px;
+    }
+
+    header nav a {
+        font-size: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
