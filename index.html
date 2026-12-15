@@ -1158,6 +1158,438 @@ body > footer.nox-footer {
     }
 
 }
+   
+/* =====================================
+   NOX - MOBILE EXPERIENCE UPGRADE
+   Append at the END of existing CSS
+===================================== */
+
+@media (max-width: 650px) {
+
+    html {
+        scroll-padding-top: 80px;
+    }
+
+    body {
+        overflow-x: clip;
+        font-size: 15px;
+    }
+
+    .nox-container {
+        width: calc(100% - 36px);
+    }
+
+    /* HEADER */
+
+    body > header {
+        height: 66px;
+    }
+
+    body > header .w {
+        width: calc(100% - 30px);
+        min-height: 66px;
+        gap: 8px;
+    }
+
+    body > header .logo {
+        font-size: 29px;
+        letter-spacing: -3px;
+    }
+
+    body > header .btn {
+        padding: 10px 12px;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    /* BOTTOM NAVIGATION */
+
+    body > header nav {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        top: auto;
+
+        width: 100%;
+        height: calc(65px + env(safe-area-inset-bottom));
+
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+
+        padding: 0 5px env(safe-area-inset-bottom);
+
+        background: rgba(8,8,12,.96);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+
+        border-top: 1px solid rgba(168,85,247,.22);
+
+        z-index: 150;
+    }
+
+    body > header nav a {
+        flex: 1;
+        min-width: 0;
+        min-height: 48px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        font-size: 10px;
+        white-space: nowrap;
+        text-align: center;
+        padding: 5px 2px;
+    }
+
+    body > header nav a.on:after {
+        bottom: 3px;
+        width: 4px;
+        height: 4px;
+    }
+
+    /* HERO */
+
+    .nox-hero {
+        min-height: 680px;
+        min-height: 88svh;
+        align-items: center;
+    }
+
+    .nox-hero-content {
+        padding: 85px 0 115px;
+    }
+
+    .nox-tag {
+        font-size: 11px;
+        margin-bottom: 27px;
+    }
+
+    .nox-hero-logo {
+        font-size: clamp(105px, 25vw, 150px);
+        letter-spacing: -9px;
+        line-height: 1;
+    }
+
+    .nox-hero h1 {
+        font-size: clamp(26px, 7vw, 34px);
+        line-height: 1.8;
+        margin: 24px 0 10px;
+    }
+
+    .nox-hero-description {
+        font-size: 13px;
+        line-height: 2.4;
+        max-width: 100%;
+    }
+
+    .nox-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 27px;
+    }
+
+    .nox-btn {
+        min-height: 49px;
+        padding: 12px 10px;
+        justify-content: center;
+        gap: 8px;
+        font-size: 11px;
+        text-align: center;
+    }
+
+    .nox-scroll {
+        margin-top: 45px;
+        font-size: 10px;
+    }
+
+    .nox-art {
+        width: 350px;
+        height: 350px;
+        left: -220px;
+        opacity: .16;
+    }
+
+    .nox-ring {
+        width: 230px;
+        height: 230px;
+    }
+
+    .nox-ring.two {
+        width: 320px;
+        height: 320px;
+    }
+
+    .nox-ring.three {
+        width: 180px;
+        height: 180px;
+    }
+
+    .nox-art-core {
+        width: 110px;
+        height: 110px;
+    }
+
+    .nox-art-core span {
+        font-size: 40px;
+    }
+
+    .nox-hero-bottom {
+        padding: 14px 18px;
+        font-size: 8px;
+    }
+
+    /* MARQUEE */
+
+    .nox-marquee {
+        padding: 17px 0;
+    }
+
+    .nox-marquee-track span {
+        font-size: 14px;
+        padding: 0 18px;
+    }
+
+    /* SECTIONS */
+
+    .nox-section {
+        padding: 75px 0;
+    }
+
+    .nox-section-label {
+        font-size: 10px;
+        margin-bottom: 17px;
+    }
+
+    .nox-section-title {
+        font-size: clamp(27px, 7vw, 35px);
+        line-height: 1.85;
+    }
+
+    .nox-section-description {
+        font-size: 13px;
+        line-height: 2.45;
+        margin-top: 16px;
+    }
+
+    /* ABOUT */
+
+    .nox-about {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .nox-about-visual {
+        width: 100%;
+        height: 260px;
+        min-height: 260px;
+    }
+
+    .nox-about-visual strong {
+        font-size: 85px;
+    }
+
+    /* SERVICES */
+
+    .nox-services-heading {
+        display: block;
+    }
+
+    .nox-services-heading .nox-section-description {
+        margin-top: 12px;
+    }
+
+    .nox-services-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 32px;
+    }
+
+    .nox-service-card {
+        min-height: 220px;
+        padding: 25px 23px;
+    }
+
+    .nox-service-icon {
+        width: 46px;
+        height: 46px;
+        margin-top: 18px;
+    }
+
+    .nox-service-card h3 {
+        font-size: 17px;
+        margin: 18px 0 8px;
+    }
+
+    .nox-service-card p {
+        font-size: 12px;
+        line-height: 2.3;
+        max-width: 90%;
+    }
+
+    /* PHILOSOPHY */
+
+    .nox-philosophy {
+        padding: 75px 0;
+    }
+
+    .nox-philosophy h2 {
+        font-size: clamp(27px, 7vw, 36px);
+        line-height: 1.95;
+    }
+
+    .nox-philosophy p {
+        font-size: 12px;
+        line-height: 2.5;
+    }
+
+    /* PROCESS */
+
+    .nox-process-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 18px;
+        margin-top: 40px;
+    }
+
+    .nox-process-item {
+        padding-top: 17px;
+    }
+
+    .nox-process-item h3 {
+        font-size: 15px;
+        margin: 18px 0 9px;
+    }
+
+    .nox-process-item p {
+        font-size: 11px;
+        line-height: 2.3;
+    }
+
+    /* FEATURE */
+
+    .nox-feature {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .nox-feature-visual {
+        width: 100%;
+        min-height: 250px;
+    }
+
+    .nox-feature-visual .symbol {
+        font-size: 110px;
+    }
+
+    /* CTA */
+
+    .nox-cta {
+        padding: 80px 0;
+    }
+
+    .nox-cta h2 {
+        font-size: clamp(28px, 7vw, 37px);
+        line-height: 1.9;
+    }
+
+    .nox-cta p {
+        font-size: 12px;
+        line-height: 2.5;
+    }
+
+    /* FOOTER */
+
+    .nox-footer .footer-container {
+        width: calc(100% - 36px);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 35px 20px;
+        padding: 45px 0;
+    }
+
+    .nox-footer .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .nox-footer .footer-description {
+        max-width: 100%;
+        font-size: 12px;
+        line-height: 2.4;
+    }
+
+    .nox-footer .footer-column {
+        min-width: 0;
+    }
+
+    .nox-footer .footer-column h3 {
+        font-size: 13px;
+    }
+
+    .nox-footer .footer-column a {
+        display: block;
+        font-size: 11px;
+        line-height: 2.8;
+    }
+
+    .nox-footer .footer-contact {
+        grid-column: 1 / -1;
+    }
+
+    .nox-footer .footer-bottom {
+        width: calc(100% - 36px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 15px;
+        padding: 25px 0 90px;
+        font-size: 10px;
+    }
+
+}
+
+/* SMALL PHONES */
+
+@media(max-width:380px) {
+
+    .nox-container {
+        width: calc(100% - 28px);
+    }
+
+    body > header nav a {
+        font-size: 9px;
+    }
+
+    .nox-hero-logo {
+        font-size: 100px;
+    }
+
+    .nox-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .nox-process-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* REDUCE HEAVY ANIMATIONS ON MOBILE */
+
+@media(max-width:650px) and (prefers-reduced-motion:reduce) {
+
+    .nox-particles {
+        display: none;
+    }
+
+}
+
 
 </style>
 </head>
