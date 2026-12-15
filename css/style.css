@@ -2601,27 +2601,27 @@ footer:not(.nox-footer) {
 
 
 /* Extracted inline style: index.html (1) */
-[data-nox-style="nox-inline-index-html-1"] { margin-top:30px !important !important; }
+[data-nox-style="nox-inline-index-html-1"] { margin-top:30px !important; }
 
 
 /* Extracted inline style: index.html (2) */
-[data-nox-style="nox-inline-index-html-2"] { text-align:center !important; margin-top:45px !important !important; }
+[data-nox-style="nox-inline-index-html-2"] { text-align:center !important; margin-top:45px !important; }
 
 
 /* Extracted inline style: index.html (3) */
-[data-nox-style="nox-inline-index-html-3"] { background:#0e0d14 !important; border-top:1px solid var(--nox-border) !important; border-bottom:1px solid var(--nox-border) !important !important; }
+[data-nox-style="nox-inline-index-html-3"] { background:#0e0d14 !important; border-top:1px solid var(--nox-border) !important; border-bottom:1px solid var(--nox-border) !important; }
 
 
 /* Extracted inline style: index.html (4) */
-[data-nox-style="nox-inline-index-html-4"] { margin-top:30px !important !important; }
+[data-nox-style="nox-inline-index-html-4"] { margin-top:30px !important; }
 
 
 /* Extracted inline style: index.html (5) */
-[data-nox-style="nox-inline-index-html-5"] { text-align:center !important !important; }
+[data-nox-style="nox-inline-index-html-5"] { text-align:center !important; }
 
 
 /* Extracted inline style: index.html (6) */
-[data-nox-style="nox-inline-index-html-6"] { margin:20px auto 30px !important !important; }
+[data-nox-style="nox-inline-index-html-6"] { margin:20px auto 30px !important; }
 
 
 /* Extracted style block: index.html */
@@ -4190,7 +4190,7 @@ body > footer.nox-footer {
 
 
 /* Extracted inline style: about.html (1) */
-[data-nox-style="nox-inline-about-html-1"] { margin-top:22px !important !important; }
+[data-nox-style="nox-inline-about-html-1"] { margin-top:22px !important; }
 
 
 /* Extracted style block: about.html */
@@ -5661,4 +5661,4 @@ footer p {
 
 
 /* Extracted inline style: portfolio.html (1) */
-[data-nox-style="nox-inline-portfolio-html-1"] { margin-bottom:30px !important !important; }
+[data-nox-style="nox-inline-portfolio-html-1"] { margin-bottom:30px !important; }
