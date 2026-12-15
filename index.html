@@ -1,34 +1,1184 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#08080c">
-    <meta name="google-site-verification"
-content="knEYov7nB-vJPSgHEf0sT466CAgvUDeJfXK9k1FrmQQ">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08080c">
+<meta name="google-site-verification" content="knEYov7nB-vJPSgHEf0sT466CAgvUDeJfXK9k1FrmQQ">
 
-    <meta name="description" content="NOX آژانس دیجیتال؛ طراحی وب‌سایت، توسعه نرم‌افزار و خلق تجربه‌های دیجیتال حرفه‌ای.">
+<meta name="description" content="NOX آژانس دیجیتال؛ طراحی وب‌سایت، توسعه وب، رابط کاربری، هویت بصری و خلق تجربه‌های دیجیتال حرفه‌ای.">
 
-    <title>NOX | آژانس دیجیتال و خلاقیت</title>
+<meta property="og:title" content="NOX | آژانس دیجیتال">
+<meta property="og:description" content="ایده‌های متفاوت، تجربه‌های دیجیتال ماندگار.">
+<meta property="og:type" content="website">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>NOX | آژانس دیجیتال و خلاقیت</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/png" href="imgs/نشان نئون سایبرپانک NOX.png">
-    <link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="icon" type="image/png" href="imgs/نشان نئون سایبرپانک NOX.png">
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+/* =================================
+   NOX DIGITAL AGENCY
+   HOME PAGE DESIGN SYSTEM
+================================= */
+
+:root {
+    --nox-bg:#08080c;
+    --nox-bg2:#0e0d14;
+    --nox-card:#12111a;
+    --nox-purple:#a855f7;
+    --nox-violet:#7900ff;
+    --nox-white:#f5f2fa;
+    --nox-muted:#96919f;
+    --nox-border:rgba(255,255,255,.09);
+    --nox-font:'Vazirmatn',sans-serif;
+}
+
+* {
+    box-sizing:border-box;
+}
+
+html {
+    scroll-behavior:smooth;
+    scroll-padding-top:100px;
+}
+
+body {
+    margin:0;
+    background:var(--nox-bg);
+    color:var(--nox-white);
+    font-family:var(--nox-font);
+    overflow-x:hidden;
+}
+
+body a {
+    text-decoration:none;
+}
+
+body button {
+    font-family:inherit;
+}
+
+::selection {
+    background:var(--nox-purple);
+    color:white;
+}
+
+/* BACKGROUND */
+
+.nox-background {
+    position:fixed;
+    inset:0;
+    z-index:-5;
+    pointer-events:none;
+    background:
+    radial-gradient(ellipse at 85% 15%,rgba(116,0,255,.12),transparent 35%),
+    radial-gradient(ellipse at 5% 70%,rgba(168,85,247,.07),transparent 35%),
+    #08080c;
+}
+
+.nox-grid {
+    position:fixed;
+    inset:0;
+    z-index:-4;
+    pointer-events:none;
+    opacity:.12;
+    background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:75px 75px;
+    mask-image:linear-gradient(to bottom,black,transparent 85%);
+}
+
+.nox-noise {
+    position:fixed;
+    inset:0;
+    z-index:20;
+    pointer-events:none;
+    opacity:.025;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
+
+.nox-container {
+    width:min(1200px,90%);
+    margin:auto;
+}
+
+/* SCROLL PROGRESS */
+
+.nox-progress {
+    position:fixed;
+    top:0;
+    right:0;
+    width:0%;
+    height:2px;
+    background:linear-gradient(90deg,#7900ff,#d6a5ff);
+    z-index:200;
+    box-shadow:0 0 15px #a855f7;
+}
+
+/* HEADER */
+
+body > header {
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(8,8,12,.82);
+    backdrop-filter:blur(22px);
+    -webkit-backdrop-filter:blur(22px);
+    border-bottom:1px solid var(--nox-border);
+}
+
+body > header .w {
+    width:min(1200px,90%);
+    margin:auto;
+    min-height:82px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px;
+}
+
+body > header .logo {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:35px;
+    font-weight:700;
+    letter-spacing:-3px;
+    color:white;
+}
+
+body > header .logo b {
+    color:var(--nox-purple);
+}
+
+body > header nav {
+    display:flex;
+    align-items:center;
+    gap:28px;
+}
+
+body > header nav a {
+    font-size:12px;
+    color:#aaa5b3;
+    transition:.3s;
+}
+
+body > header nav a:hover,
+body > header nav a.on {
+    color:white;
+}
+
+body > header nav a.on {
+    position:relative;
+}
+
+body > header nav a.on:after {
+    content:"";
+    position:absolute;
+    width:5px;
+    height:5px;
+    background:var(--nox-purple);
+    border-radius:50%;
+    bottom:-12px;
+    left:50%;
+    box-shadow:0 0 12px var(--nox-purple);
+}
+
+body > header .btn {
+    background:var(--nox-purple);
+    border:1px solid var(--nox-purple);
+    padding:12px 19px;
+    border-radius:5px;
+    color:white;
+    font-size:12px;
+    transition:.3s;
+}
+
+body > header .btn:hover {
+    background:transparent;
+    box-shadow:0 0 25px #a855f744;
+}
+
+/* HERO */
+
+.nox-hero {
+    position:relative;
+    min-height:750px;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    border-bottom:1px solid var(--nox-border);
+}
+
+.nox-particles {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+.nox-hero-content {
+    position:relative;
+    z-index:3;
+    padding:115px 0 120px;
+    width:100%;
+}
+
+.nox-tag {
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    color:#c48bff;
+    font-size:12px;
+    font-weight:600;
+    margin-bottom:30px;
+}
+
+.nox-tag:before {
+    content:"";
+    width:25px;
+    height:1px;
+    background:var(--nox-purple);
+    box-shadow:0 0 12px var(--nox-purple);
+}
+
+.nox-hero-logo {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(110px,20vw,235px);
+    font-weight:700;
+    line-height:.9;
+    letter-spacing:-18px;
+    color:white;
+    text-shadow:
+    0 0 30px rgba(168,85,247,.15),
+    0 0 100px rgba(116,0,255,.2);
+    animation:logoAppear 1.4s cubic-bezier(.16,1,.3,1) both;
+}
+
+.nox-hero-logo b {
+    color:var(--nox-purple);
+}
+
+@keyframes logoAppear {
+    from {
+        opacity:0;
+        transform:translateY(60px) scale(.9);
+        filter:blur(15px);
+    }
+    to {
+        opacity:1;
+        transform:translateY(0) scale(1);
+        filter:blur(0);
+    }
+}
+
+.nox-hero h1 {
+    font-size:clamp(27px,4.2vw,49px);
+    line-height:1.6;
+    font-weight:800;
+    margin:30px 0 15px;
+    animation:fadeUp 1s .3s both;
+}
+
+.nox-hero h1 em {
+    font-style:normal;
+    color:var(--nox-purple);
+    text-shadow:0 0 35px #7900ff55;
+}
+
+.nox-hero-description {
+    font-size:14px;
+    color:var(--nox-muted);
+    line-height:2.5;
+    max-width:540px;
+    animation:fadeUp 1s .5s both;
+}
+
+.nox-actions {
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-top:35px;
+    animation:fadeUp 1s .7s both;
+}
+
+.nox-btn {
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+    padding:16px 24px;
+    font-size:12px;
+    border-radius:5px;
+    transition:.35s;
+    position:relative;
+    overflow:hidden;
+}
+
+.nox-btn-primary {
+    color:white;
+    background:linear-gradient(120deg,#7900ff,#a855f7);
+    border:1px solid #a855f7;
+    box-shadow:0 0 30px #7900ff22;
+}
+
+.nox-btn-primary:hover {
+    transform:translateY(-5px);
+    box-shadow:0 10px 40px #7900ff55;
+}
+
+.nox-btn-outline {
+    color:white;
+    border:1px solid rgba(255,255,255,.17);
+    background:rgba(255,255,255,.025);
+}
+
+.nox-btn-outline:hover {
+    border-color:var(--nox-purple);
+    background:#a855f711;
+    transform:translateY(-5px);
+}
+
+.nox-btn span {
+    transition:.3s;
+}
+
+.nox-btn:hover span {
+    transform:translateX(-5px);
+}
+
+.nox-scroll {
+    display:flex;
+    align-items:center;
+    gap:13px;
+    color:#77717f;
+    font-size:11px;
+    margin-top:75px;
+    animation:fadeUp 1s .9s both;
+}
+
+.nox-scroll-line {
+    width:35px;
+    height:1px;
+    background:var(--nox-purple);
+    animation:scrollLine 1.8s infinite;
+}
+
+@keyframes scrollLine {
+    0%,100% {width:20px;opacity:.5}
+    50% {width:48px;opacity:1}
+}
+
+@keyframes fadeUp {
+    from {opacity:0;transform:translateY(25px)}
+    to {opacity:1;transform:translateY(0)}
+}
+
+/* HERO ART */
+
+.nox-art {
+    position:absolute;
+    left:-70px;
+    top:50%;
+    transform:translateY(-50%);
+    width:540px;
+    height:540px;
+    display:grid;
+    place-items:center;
+    pointer-events:none;
+    opacity:.85;
+}
+
+.nox-art-core {
+    width:175px;
+    height:175px;
+    border:1px solid #a855f755;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    box-shadow:
+    0 0 80px #7900ff22,
+    inset 0 0 60px #7900ff16;
+    animation:corePulse 5s ease-in-out infinite;
+}
+
+.nox-art-core span {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:60px;
+    font-weight:700;
+    letter-spacing:-7px;
+    color:#d5a5ff;
+    text-shadow:0 0 35px #a855f7;
+}
+
+.nox-ring {
+    position:absolute;
+    width:340px;
+    height:340px;
+    border:1px solid rgba(168,85,247,.22);
+    border-radius:50%;
+    animation:rotateRing 25s linear infinite;
+}
+
+.nox-ring:after {
+    content:"";
+    position:absolute;
+    width:8px;
+    height:8px;
+    top:50%;
+    right:-4px;
+    border-radius:50%;
+    background:#c78aff;
+    box-shadow:0 0 20px #a855f7;
+}
+
+.nox-ring.two {
+    width:460px;
+    height:460px;
+    border-style:dashed;
+    opacity:.45;
+    animation-direction:reverse;
+    animation-duration:45s;
+}
+
+.nox-ring.three {
+    width:250px;
+    height:250px;
+    border-color:#a855f722;
+    animation-duration:35s;
+}
+
+@keyframes rotateRing {
+    to {transform:rotate(360deg)}
+}
+
+@keyframes corePulse {
+    0%,100% {transform:scale(1);box-shadow:0 0 60px #7900ff22}
+    50% {transform:scale(1.06);box-shadow:0 0 100px #7900ff55}
+}
+
+/* HERO BOTTOM */
+
+.nox-hero-bottom {
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    padding:18px 5%;
+    border-top:1px solid var(--nox-border);
+    display:flex;
+    justify-content:space-between;
+    color:#77717f;
+    font-size:10px;
+    letter-spacing:1px;
+}
+
+.nox-hero-bottom strong {
+    color:#c18aff;
+    font-weight:500;
+}
+
+/* COMMON SECTION */
+
+.nox-section {
+    padding:120px 0;
+    position:relative;
+}
+
+.nox-section-label {
+    color:var(--nox-purple);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:2px;
+    display:block;
+    margin-bottom:23px;
+}
+
+.nox-section-title {
+    font-size:clamp(30px,5vw,53px);
+    line-height:1.65;
+    font-weight:800;
+    letter-spacing:-1px;
+}
+
+.nox-section-title em {
+    color:var(--nox-purple);
+    font-style:normal;
+}
+
+.nox-section-description {
+    color:var(--nox-muted);
+    line-height:2.6;
+    font-size:13px;
+    max-width:570px;
+    margin-top:18px;
+}
+
+/* ABOUT */
+
+.nox-about {
+    display:grid;
+    grid-template-columns:1fr .85fr;
+    align-items:center;
+    gap:100px;
+}
+
+.nox-about-visual {
+    height:420px;
+    background:
+    radial-gradient(circle at center,#7e1bcd33,transparent 55%),
+    linear-gradient(140deg,#17121e,#0c0b11);
+    border:1px solid var(--nox-border);
+    border-radius:10px;
+    display:grid;
+    place-items:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.nox-about-visual:before,
+.nox-about-visual:after {
+    content:"";
+    position:absolute;
+    width:270px;
+    height:270px;
+    border:1px solid #a855f722;
+    border-radius:50%;
+    animation:rotateRing 35s linear infinite;
+}
+
+.nox-about-visual:after {
+    width:190px;
+    height:190px;
+    border-style:dashed;
+    animation-direction:reverse;
+}
+
+.nox-about-visual strong {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:110px;
+    letter-spacing:-12px;
+    color:#d6adff;
+    text-shadow:0 0 65px #7900ff88;
+    z-index:2;
+}
+
+.nox-about-caption {
+    position:absolute;
+    bottom:23px;
+    left:23px;
+    color:#77717f;
+    font-size:10px;
+    letter-spacing:2px;
+}
+
+/* MARQUEE */
+
+.nox-marquee {
+    overflow:hidden;
+    border-top:1px solid var(--nox-border);
+    border-bottom:1px solid var(--nox-border);
+    background:#100e16;
+    padding:23px 0;
+}
+
+.nox-marquee-track {
+    display:flex;
+    width:max-content;
+    animation:marqueeMove 30s linear infinite;
+}
+
+.nox-marquee-track span {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:19px;
+    font-weight:600;
+    color:#bdb2ca;
+    padding:0 30px;
+    white-space:nowrap;
+}
+
+.nox-marquee-track span b {
+    color:var(--nox-purple);
+    margin-left:30px;
+}
+
+@keyframes marqueeMove {
+    to {transform:translateX(50%)}
+}
+
+/* SERVICES */
+
+.nox-services-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    gap:30px;
+}
+
+.nox-services-heading .nox-section-description {
+    margin-bottom:8px;
+}
+
+.nox-services-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-top:55px;
+}
+
+.nox-service-card {
+    position:relative;
+    min-height:270px;
+    padding:32px 28px;
+    background:linear-gradient(145deg,#15131d,#0e0d13);
+    border:1px solid var(--nox-border);
+    border-radius:8px;
+    overflow:hidden;
+    transition:transform .4s,border-color .4s,background .4s;
+}
+
+.nox-service-card:before {
+    content:"";
+    position:absolute;
+    inset:auto -40% -70% -40%;
+    height:180px;
+    background:radial-gradient(ellipse,#7900ff30,transparent 70%);
+    opacity:0;
+    transition:.5s;
+}
+
+.nox-service-card:hover {
+    transform:translateY(-9px);
+    border-color:#a855f766;
+    background:#17121f;
+}
+
+.nox-service-card:hover:before {
+    opacity:1;
+}
+
+.nox-service-number {
+    font-family:'Space Grotesk',sans-serif;
+    color:var(--nox-purple);
+    font-size:12px;
+}
+
+.nox-service-icon {
+    width:52px;
+    height:52px;
+    display:grid;
+    place-items:center;
+    border:1px solid #a855f744;
+    border-radius:10px;
+    color:#d3a6ff;
+    font-size:23px;
+    margin-top:24px;
+    transition:.4s;
+}
+
+.nox-service-card:hover .nox-service-icon {
+    background:#7900ff22;
+    transform:rotate(-8deg) scale(1.08);
+    box-shadow:0 0 25px #7900ff22;
+}
+
+.nox-service-card h3 {
+    font-size:18px;
+    margin:22px 0 10px;
+}
+
+.nox-service-card p {
+    color:var(--nox-muted);
+    font-size:12px;
+    line-height:2.3;
+}
+
+.nox-service-arrow {
+    position:absolute;
+    left:25px;
+    bottom:25px;
+    color:#b67aff;
+    transition:.3s;
+}
+
+.nox-service-card:hover .nox-service-arrow {
+    transform:translate(-5px,-5px);
+}
+
+/* PHILOSOPHY */
+
+.nox-philosophy {
+    background:
+    radial-gradient(ellipse at 50% 50%,#7400ff15,transparent 60%),
+    #0e0d14;
+    border-top:1px solid var(--nox-border);
+    border-bottom:1px solid var(--nox-border);
+    text-align:center;
+}
+
+.nox-philosophy h2 {
+    max-width:950px;
+    margin:auto;
+    font-size:clamp(32px,5.5vw,62px);
+    line-height:1.8;
+    font-weight:800;
+}
+
+.nox-philosophy h2 span {
+    color:var(--nox-purple);
+    text-shadow:0 0 30px #7900ff33;
+}
+
+.nox-philosophy p {
+    max-width:600px;
+    margin:25px auto 0;
+    color:var(--nox-muted);
+    font-size:13px;
+    line-height:2.6;
+}
+
+/* PROCESS */
+
+.nox-process-grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+    margin-top:60px;
+}
+
+.nox-process-item {
+    border-top:1px solid #a855f755;
+    padding-top:25px;
+    transition:.4s;
+}
+
+.nox-process-item:hover {
+    border-color:var(--nox-purple);
+    transform:translateY(-5px);
+}
+
+.nox-process-item span {
+    font-family:'Space Grotesk',sans-serif;
+    color:var(--nox-purple);
+    font-size:13px;
+}
+
+.nox-process-item h3 {
+    font-size:17px;
+    margin:24px 0 12px;
+}
+
+.nox-process-item p {
+    color:var(--nox-muted);
+    font-size:12px;
+    line-height:2.4;
+}
+
+/* FEATURE */
+
+.nox-feature {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:80px;
+    align-items:center;
+}
+
+.nox-feature-visual {
+    position:relative;
+    min-height:390px;
+    display:grid;
+    place-items:center;
+    background:
+    radial-gradient(circle,#7900ff27,transparent 60%),
+    #111019;
+    border:1px solid var(--nox-border);
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.nox-feature-visual .symbol {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:150px;
+    color:transparent;
+    -webkit-text-stroke:1px #b66cff;
+    text-shadow:0 0 50px #7900ff33;
+    animation:floatSymbol 5s ease-in-out infinite;
+}
+
+@keyframes floatSymbol {
+    0%,100% {transform:translateY(0)}
+    50% {transform:translateY(-18px)}
+}
+
+.nox-feature-visual:before,
+.nox-feature-visual:after {
+    content:"";
+    position:absolute;
+    width:80%;
+    height:80%;
+    border:1px solid #a855f722;
+    transform:rotate(45deg);
+    border-radius:35px;
+}
+
+.nox-feature-visual:after {
+    width:60%;
+    height:60%;
+    transform:rotate(20deg);
+}
+
+/* CTA */
+
+.nox-cta {
+    padding:120px 0;
+    text-align:center;
+    background:
+    radial-gradient(ellipse at center,#7900ff25,transparent 65%),
+    #0b0910;
+    border-top:1px solid var(--nox-border);
+}
+
+.nox-cta h2 {
+    font-size:clamp(32px,5.5vw,62px);
+    font-weight:800;
+    line-height:1.7;
+}
+
+.nox-cta h2 span {
+    color:var(--nox-purple);
+}
+
+.nox-cta p {
+    max-width:560px;
+    margin:20px auto 32px;
+    color:var(--nox-muted);
+    font-size:13px;
+    line-height:2.5;
+}
+
+/* FOOTER */
+
+body > footer.nox-footer {
+    background:#08080c;
+    border-top:1px solid var(--nox-border);
+    position:relative;
+}
+
+.nox-footer .footer-container,
+.nox-footer .footer-bottom {
+    width:min(1200px,90%);
+    margin:auto;
+}
+
+.nox-footer .footer-container {
+    padding:65px 0;
+}
+
+.nox-footer .footer-logo,
+.nox-footer .footer-logo span {
+    font-family:'Space Grotesk',sans-serif;
+}
+
+.nox-footer a:hover {
+    color:var(--nox-purple);
+}
+
+.nox-footer .footer-logo span,
+.nox-footer .footer-credit span {
+    color:var(--nox-purple);
+}
+
+.nox-footer .footer-bottom {
+    border-top:1px solid var(--nox-border);
+    padding:25px 0;
+}
+
+.nox-footer .footer-socials a,
+.nox-footer .footer-column a {
+    transition:.3s;
+}
+
+/* SCROLL REVEAL */
+
+.nox-reveal {
+    opacity:0;
+    transform:translateY(35px);
+    transition:opacity .85s ease,transform .85s cubic-bezier(.16,1,.3,1);
+}
+
+.nox-reveal.show {
+    opacity:1;
+    transform:translateY(0);
+}
+
+.nox-reveal:nth-child(2) {transition-delay:.08s}
+.nox-reveal:nth-child(3) {transition-delay:.16s}
+
+/* RESPONSIVE */
+
+@media(max-width:950px) {
+
+    .nox-art {
+        left:-240px;
+        opacity:.4;
+    }
+
+    .nox-about {
+        gap:45px;
+    }
+
+    .nox-services-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .nox-feature {
+        gap:35px;
+    }
+
+    body > header nav {
+        gap:14px;
+    }
+
+}
+
+@media(max-width:650px) {
+
+    body > header .w {
+        min-height:70px;
+        width:92%;
+    }
+
+    body > header .logo {
+        font-size:30px;
+    }
+
+    body > header nav {
+        position:fixed;
+        bottom:0;
+        right:0;
+        left:0;
+        height:65px;
+        background:rgba(8,8,12,.97);
+        backdrop-filter:blur(20px);
+        border-top:1px solid var(--nox-border);
+        display:flex;
+        align-items:center;
+        justify-content:space-around;
+        padding:0 4px;
+        gap:2px;
+        z-index:150;
+    }
+
+    body > header nav a {
+        font-size:10px;
+        white-space:nowrap;
+    }
+
+    body > header nav a.on:after {
+        bottom:-9px;
+    }
+
+    body > header .btn {
+        font-size:10px;
+        padding:9px 11px;
+    }
+
+    .nox-hero {
+        min-height:690px;
+    }
+
+    .nox-hero-content {
+        padding:100px 0 120px;
+    }
+
+    .nox-hero-logo {
+        font-size:clamp(105px,26vw,155px);
+        letter-spacing:-10px;
+    }
+
+    .nox-hero h1 {
+        font-size:29px;
+    }
+
+    .nox-hero-description {
+        font-size:12px;
+        max-width:100%;
+    }
+
+    .nox-art {
+        width:400px;
+        height:400px;
+        left:-230px;
+        opacity:.2;
+    }
+
+    .nox-ring.two {
+        width:350px;
+        height:350px;
+    }
+
+    .nox-ring {
+        width:260px;
+        height:260px;
+    }
+
+    .nox-art-core {
+        width:120px;
+        height:120px;
+    }
+
+    .nox-art-core span {
+        font-size:42px;
+    }
+
+    .nox-actions {
+        flex-wrap:wrap;
+    }
+
+    .nox-btn {
+        padding:14px 16px;
+        font-size:11px;
+    }
+
+    .nox-scroll {
+        margin-top:55px;
+    }
+
+    .nox-hero-bottom {
+        font-size:8px;
+    }
+
+    .nox-section {
+        padding:85px 0;
+    }
+
+    .nox-about,
+    .nox-feature {
+        grid-template-columns:1fr;
+        gap:35px;
+    }
+
+    .nox-about-visual {
+        height:290px;
+    }
+
+    .nox-about-visual strong {
+        font-size:85px;
+    }
+
+    .nox-services-heading {
+        display:block;
+    }
+
+    .nox-services-grid {
+        grid-template-columns:1fr;
+        margin-top:35px;
+    }
+
+    .nox-service-card {
+        min-height:245px;
+    }
+
+    .nox-process-grid {
+        grid-template-columns:repeat(2,1fr);
+        gap:30px 20px;
+    }
+
+    .nox-feature-visual {
+        min-height:280px;
+    }
+
+    .nox-feature-visual .symbol {
+        font-size:110px;
+    }
+
+    .nox-philosophy {
+        padding:85px 0;
+    }
+
+    .nox-cta {
+        padding:85px 0;
+    }
+
+    .nox-marquee-track span {
+        font-size:15px;
+    }
+
+    .nox-footer .footer-container {
+        padding:45px 0;
+    }
+
+    .nox-footer .footer-bottom {
+        padding-bottom:85px;
+    }
+
+}
+
+@media(max-width:380px) {
+
+    body > header nav a {
+        font-size:9px;
+    }
+
+    .nox-process-grid {
+        grid-template-columns:1fr;
+    }
+
+    .nox-hero-logo {
+        font-size:100px;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *:before,
+    *:after {
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        scroll-behavior:auto !important;
+        transition-duration:.01ms !important;
+    }
+
+    .nox-reveal {
+        opacity:1;
+        transform:none;
+    }
+
+}
+
+</style>
 </head>
 
 <body>
+
+<div class="nox-background"></div>
+<div class="nox-grid"></div>
+<div class="nox-noise"></div>
+<div class="nox-progress" id="noxProgress"></div>
+
+<!-- HEADER -->
+
 <header>
-    <div class="w">
+<div class="w">
 
-        <a class="logo" href="index.html" aria-label="صفحه اصلی ناکس">
-            NO<b>X</b>
-        </a>
+<a class="logo" href="index.html" aria-label="صفحه اصلی NOX">
+NO<b>X</b>
+</a>
 
- <nav aria-label="منوی اصلی">
+<nav aria-label="منوی اصلی">
 <a class="on" href="index.html">خانه</a>
 <a href="about.html">درباره ما</a>
 <a href="services.html">خدمات</a>
@@ -37,268 +1187,806 @@ content="knEYov7nB-vJPSgHEf0sT466CAgvUDeJfXK9k1FrmQQ">
 <a href="https://porsino.com/f/zpjzsrswsg">تماس با ما</a>
 </nav>
 
+<a class="btn" href="https://porsino.com/f/zpjzsrswsg">
+شروع همکاری <span>↖</span>
+</a>
 
-       
-        <a class="btn" href="https://porsino.com/f/zpjzsrswsg">
-            شروع همکاری <span aria-hidden="true">←</span>
-        </a>
-
-    </div>
+</div>
 </header>
+
 <main>
 
-    <!-- Hero Section -->
-   
-<section class="hero" id="home">
+<!-- HERO -->
 
-   <div class="bust">
-    <div class="digital-mark">
-        <span class="mark-inner"></span>
-        <span class="mark-dot"></span>
-    </div>
+<section class="nox-hero" id="home">
+
+<canvas class="nox-particles" id="noxParticles"></canvas>
+
+<div class="nox-art">
+<div class="nox-ring"></div>
+<div class="nox-ring two"></div>
+<div class="nox-ring three"></div>
+
+<div class="nox-art-core">
+<span>NX</span>
+</div>
 </div>
 
-            <circle cx="300" cy="330" r="210"
-                fill="none"
-                stroke="#B84DFF"
-                stroke-width="3"
-                opacity=".9"
-                style="filter:drop-shadow(0 0 14px #8B00FF)"/>
+<div class="nox-container nox-hero-content">
 
-            <path d="M60 800 C70 640 150 600 230 570 L230 500 L370 500 L400 580 C500 610 560 680 580 800Z"
-                fill="url(#m)" opacity=".92"/>
+<div class="nox-tag">
+آژانس خلاقیت دیجیتال
+</div>
 
-            <path d="M230 500 C190 470 170 400 180 320 C185 230 240 150 320 150 C400 150 440 230 435 320 C432 400 410 470 370 500Z"
-                fill="url(#m)"/>
+<div class="nox-hero-logo">
+NO<b>X</b>
+</div>
 
-            <path d="M175 300 C150 200 230 100 320 105 C410 100 460 190 440 290 C420 210 380 180 320 185 C250 185 200 220 175 300Z"
-                fill="#cfc9d6"/>
+<h1>
+سکوتی پیش از <em>درخشش.</em>
+</h1>
 
-            <g fill="#0e0a14" opacity=".8" filter="url(#bl)">
-                <ellipse cx="270" cy="300" rx="22" ry="8"/>
-                <ellipse cx="365" cy="302" rx="20" ry="8"/>
-                <path d="M318 310 L308 390 L330 392Z" opacity=".5"/>
-                <path d="M285 435 Q320 450 355 435 Q320 460 285 435Z"/>
-            </g>
+<p class="nox-hero-description">
+ما ایده‌ها را به تجربه‌های دیجیتال تبدیل می‌کنیم.
+<br>
+با طراحی، فناوری و خلاقیت، مسیرهای تازه‌ای خلق می‌کنیم.
+</p>
 
-            <g fill="#B84DFF">
-                <circle cx="90" cy="180" r="2"/>
-                <circle cx="520" cy="120" r="2.5"/>
-                <circle cx="470" cy="520" r="1.8"/>
-                <circle cx="120" cy="420" r="1.6"/>
-                <circle cx="540" cy="360" r="1.5"/>
-            </g>
+<div class="nox-actions">
 
-        </svg>
+<a href="services.html" class="nox-btn nox-btn-primary">
+مشاهده خدمات <span>←</span>
+</a>
 
-    </div>
+<a href="portfolio.html" class="nox-btn nox-btn-outline">
+مشاهده پروژه‌ها <span>↗</span>
+</a>
 
+</div>
 
-        <div class="smoke"></div>
+<div class="nox-scroll">
+<span class="nox-scroll-line"></span>
+برای کشف دنیای NOX اسکرول کنید
+</div>
 
-        <div class="w">
+</div>
 
-            <span class="tag">آژانس خلاقیت دیجیتال</span>
+<div class="nox-hero-bottom">
+<span>NOX DIGITAL AGENCY</span>
+<strong>DESIGN / DEVELOP / CREATE</strong>
+<span>EST. 2026</span>
+</div>
 
-            <div class="big" role="heading" aria-level="1" aria-label="NOX">
-                NO<b>X</b>
-            </div>
+</section>
 
-            <h1>
-                سکوتی پیش از <em>درخشش.</em>
-            </h1>
+<!-- MARQUEE -->
 
-            <p>
-                ایده‌های شما را به تجربه‌های دیجیتال تبدیل می‌کنیم.
-                <br>
-                طراحی می‌کنیم، توسعه می‌دهیم و رشد می‌سازیم.
-            </p>
+<div class="nox-marquee">
 
-            <div class="row">
+<div class="nox-marquee-track">
 
-                <a class="btn fill" href="services.html">
-                    مشاهده خدمات <span aria-hidden="true">←</span>
-                </a>
+<span><b>✳</b> DIGITAL EXPERIENCE</span>
+<span><b>✳</b> CREATIVE DESIGN</span>
+<span><b>✳</b> WEB DEVELOPMENT</span>
+<span><b>✳</b> BRAND IDENTITY</span>
+<span><b>✳</b> DIGITAL INNOVATION</span>
 
-                <a class="btn ghost" href="portfolio.html">
-                    مشاهده پروژه‌ها <span aria-hidden="true">▶</span>
-                </a>
+<span><b>✳</b> DIGITAL EXPERIENCE</span>
+<span><b>✳</b> CREATIVE DESIGN</span>
+<span><b>✳</b> WEB DEVELOPMENT</span>
+<span><b>✳</b> BRAND IDENTITY</span>
+<span><b>✳</b> DIGITAL INNOVATION</span>
 
-            </div>
+</div>
 
-            <div class="scroll">
-                <span class="mouse"></span>
-                برای کشف بیشتر اسکرول کنید
-            </div>
+</div>
 
-        </div>
+<!-- ABOUT -->
 
-    </section>
+<section class="nox-section">
 
-    <!-- Testimonials -->
-    <section id="testimonials" style="background:var(--bg2)">
+<div class="nox-container nox-about">
 
-        <div class="w split">
+<div class="nox-reveal">
 
-            <div>
+<span class="nox-section-label">01 / WHO WE ARE</span>
 
-                <span class="lab">نظرات مشتریان</span>
+<h2 class="nox-section-title">
+ما فقط طراحی نمی‌کنیم؛
+<em>تجربه خلق می‌کنیم.</em>
+</h2>
 
-                <h2>
-                    تجربه همکاری از نگاه <em>مشتریان.</em>
-                </h2>
+<p class="nox-section-description">
+NOX یک آژانس دیجیتال با تمرکز بر طراحی،
+توسعه و خلق تجربه‌های حرفه‌ای است.
 
-                <p class="sub">
-                    کیفیت کار ما را از تجربه افرادی بشناسید
-                    که به NOX اعتماد کرده‌اند.
-                </p>
+ما معتقدیم یک محصول دیجیتال موفق،
+ترکیبی از زیبایی، عملکرد، خلاقیت و شناخت
+درست نیازهای کاربران است.
 
-            </div>
+هدف ما تبدیل ایده‌های ارزشمند به راهکارهایی
+کاربردی، متمایز و قابل توسعه است.
+</p>
 
-            <div class="testi">
+<a href="about.html" class="nox-btn nox-btn-outline" style="margin-top:30px">
+بیشتر درباره NOX <span>↗</span>
+</a>
 
-                <span class="qm" aria-hidden="true">“</span>
+</div>
 
-                <q id="tq">
-                    NOX وب‌سایتی حرفه‌ای و متناسب با هویت برند ما طراحی کرد.
-                    همکاری با این تیم تجربه‌ای مثبت بود.
-                </q>
+<div class="nox-about-visual nox-reveal">
 
-                <div class="who">
+<strong>NOX</strong>
 
-                    <span class="av"></span>
+<span class="nox-about-caption">
+BEYOND DIGITAL
+</span>
 
-                    <div>
-                        <strong id="tn">آرمان رضایی</strong>
-                        <small id="tr">مدیرعامل، تک‌برند</small>
-                    </div>
+</div>
 
-                </div>
+</div>
 
-                <div class="ctl">
+</section>
 
-                    <div class="dots">
-                        <i class="on"></i>
-                        <i></i>
-                        <i></i>
-                    </div>
+<!-- SERVICES -->
 
-                    <button type="button" aria-label="نظر قبلی" data-d="-1">→</button>
-                    <button type="button" aria-label="نظر بعدی" data-d="1">←</button>
+<section class="nox-section" id="services">
 
-                </div>
+<div class="nox-container">
 
-            </div>
+<div class="nox-services-heading nox-reveal">
 
-        </div>
+<div>
 
-    </section>
+<span class="nox-section-label">02 / WHAT WE DO</span>
+
+<h2 class="nox-section-title">
+توانایی‌ها و
+<em>خدمات ما.</em>
+</h2>
+
+</div>
+
+<p class="nox-section-description">
+از شکل‌گیری ایده تا ساخت و ارائه محصول،
+در مسیر خلق تجربه‌های دیجیتال همراه شما هستیم.
+</p>
+
+</div>
+
+<div class="nox-services-grid">
+
+<a href="services.html" class="nox-service-card nox-reveal">
+
+<span class="nox-service-number">01 / WEB DESIGN</span>
+
+<div class="nox-service-icon">⌘</div>
+
+<h3>طراحی وب‌سایت</h3>
+
+<p>
+طراحی وب‌سایت‌های مدرن، اختصاصی،
+ریسپانسیو و متناسب با هویت برند.
+</p>
+
+<span class="nox-service-arrow">↖</span>
+
+</a>
+
+<a href="services.html" class="nox-service-card nox-reveal">
+
+<span class="nox-service-number">02 / DEVELOPMENT</span>
+
+<div class="nox-service-icon">⌘</div>
+
+<h3>توسعه وب</h3>
+
+<p>
+پیاده‌سازی و توسعه محصولات وب
+با تمرکز بر عملکرد، ساختار و کیفیت.
+</p>
+
+<span class="nox-service-arrow">↖</span>
+
+</a>
+
+<a href="services.html" class="nox-service-card nox-reveal">
+
+<span class="nox-service-number">03 / UI UX</span>
+
+<div class="nox-service-icon">◈</div>
+
+<h3>طراحی UI/UX</h3>
+
+<p>
+خلق رابط‌های کاربری جذاب و تجربه‌های
+ساده، روان و قابل استفاده.
+</p>
+
+<span class="nox-service-arrow">↖</span>
+
+</a>
+
+<a href="services.html" class="nox-service-card nox-reveal">
+
+<span class="nox-service-number">04 / BRANDING</span>
+
+<div class="nox-service-icon">✳</div>
+
+<h3>هویت بصری و برندینگ</h3>
+
+<p>
+ساخت هویت بصری منسجم و
+شخصیت متمایز برای برندها.
+</p>
+
+<span class="nox-service-arrow">↖</span>
+
+</a>
+
+<a href="services.html" class="nox-service-card nox-reveal">
+
+<span class="nox-service-number">05 / GRAPHIC DESIGN</span>
+
+<div class="nox-service-icon">◉</div>
+
+<h3>طراحی گرافیک</h3>
+
+<p>
+طراحی عناصر بصری خلاقانه
+برای ارتباط مؤثرتر با مخاطبان.
+</p>
+
+<span class="nox-service-arrow">↖</span>
+
+</a>
+
+<a href="services.html" class="nox-service-card nox-reveal">
+
+<span class="nox-service-number">06 / DIGITAL CONTENT</span>
+
+<div class="nox-service-icon">✦</div>
+
+<h3>تولید محتوای دیجیتال</h3>
+
+<p>
+خلق محتوای بصری و دیجیتال
+متناسب با اهداف ارتباطی برند.
+</p>
+
+<span class="nox-service-arrow">↖</span>
+
+</a>
+
+</div>
+
+<div style="text-align:center;margin-top:45px" class="nox-reveal">
+
+<a href="services.html" class="nox-btn nox-btn-outline">
+مشاهده تمام خدمات <span>↖</span>
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PHILOSOPHY -->
+
+<section class="nox-section nox-philosophy">
+
+<div class="nox-container nox-reveal">
+
+<span class="nox-section-label">03 / OUR PHILOSOPHY</span>
+
+<h2>
+ما برای تکرار آنچه وجود دارد نیامده‌ایم؛
+برای خلق <span>چیزی متفاوت.</span>
+</h2>
+
+<p>
+تفاوت واقعی در جزئیات شکل می‌گیرد.
+در تفکر، در طراحی، در تصمیم‌ها و در تجربه‌ای
+که برای مخاطب ساخته می‌شود.
+</p>
+
+</div>
+
+</section>
+
+<!-- PROCESS -->
+
+<section class="nox-section">
+
+<div class="nox-container">
+
+<div class="nox-reveal">
+
+<span class="nox-section-label">04 / HOW WE WORK</span>
+
+<h2 class="nox-section-title">
+ایده تا اجرا؛
+<em>یک مسیر هدفمند.</em>
+</h2>
+
+<p class="nox-section-description">
+هر پروژه با شناخت آغاز می‌شود و با توجه به جزئیات
+به یک محصول قابل ارائه تبدیل می‌شود.
+</p>
+
+</div>
+
+<div class="nox-process-grid">
+
+<div class="nox-process-item nox-reveal">
+
+<span>STEP 01</span>
+
+<h3>شناخت و تحلیل</h3>
+
+<p>
+بررسی نیازها، اهداف، مخاطبان و چالش‌های پروژه.
+</p>
+
+</div>
+
+<div class="nox-process-item nox-reveal">
+
+<span>STEP 02</span>
+
+<h3>طراحی و برنامه‌ریزی</h3>
+
+<p>
+تعیین ساختار، طراحی تجربه و انتخاب راهکار مناسب.
+</p>
+
+</div>
+
+<div class="nox-process-item nox-reveal">
+
+<span>STEP 03</span>
+
+<h3>توسعه و اجرا</h3>
+
+<p>
+تبدیل ایده و طرح به محصولی کاربردی و حرفه‌ای.
+</p>
+
+</div>
+
+<div class="nox-process-item nox-reveal">
+
+<span>STEP 04</span>
+
+<h3>بررسی و بهبود</h3>
+
+<p>
+ارزیابی نهایی، رفع ایرادها و آماده‌سازی محصول.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FEATURE -->
+
+<section class="nox-section" style="background:#0e0d14;border-top:1px solid var(--nox-border);border-bottom:1px solid var(--nox-border)">
+
+<div class="nox-container nox-feature">
+
+<div class="nox-feature-visual nox-reveal">
+
+<span class="symbol">N</span>
+
+</div>
+
+<div class="nox-reveal">
+
+<span class="nox-section-label">05 / OUR VISION</span>
+
+<h2 class="nox-section-title">
+نگاهی فراتر از
+<em>امروز.</em>
+</h2>
+
+<p class="nox-section-description">
+چشم‌انداز NOX ساخت مجموعه‌ای خلاق،
+قابل اعتماد و تأثیرگذار در دنیای دیجیتال است.
+
+ما به یادگیری، توسعه توانایی‌ها و ارتقای کیفیت
+متعهدیم تا راهکارهایی بسازیم که ارزش واقعی
+برای کسب‌وکارها و کاربران ایجاد کنند.
+</p>
+
+<a href="team.html" class="nox-btn nox-btn-outline" style="margin-top:30px">
+آشنایی با تیم ما <span>↖</span>
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PORTFOLIO CTA -->
+
+<section class="nox-section">
+
+<div class="nox-container nox-reveal" style="text-align:center">
+
+<span class="nox-section-label">06 / SELECTED WORK</span>
+
+<h2 class="nox-section-title">
+ایده‌ها را در
+<em>عمل ببینید.</em>
+</h2>
+
+<p class="nox-section-description" style="margin:20px auto 30px">
+هر پروژه فرصتی برای خلق تجربه‌ای تازه است.
+نمونه‌کارهای NOX را مشاهده کنید.
+</p>
+
+<a href="portfolio.html" class="nox-btn nox-btn-outline">
+مشاهده نمونه‌کارها <span>↖</span>
+</a>
+
+</div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="nox-cta">
+
+<div class="nox-container nox-reveal">
+
+<span class="nox-section-label">07 / LET'S BUILD SOMETHING</span>
+
+<h2>
+آینده با یک ایده شروع می‌شود.
+<br>
+<span>ایده شما چیست؟</span>
+</h2>
+
+<p>
+اگر به دنبال ساخت یک وب‌سایت، توسعه یک محصول
+یا خلق هویتی متفاوت برای کسب‌وکار خود هستید،
+بیایید درباره آن صحبت کنیم.
+</p>
+
+<a href="https://porsino.com/f/zpjzsrswsg" class="nox-btn nox-btn-primary">
+شروع همکاری با NOX <span>↖</span>
+</a>
+
+</div>
+
+</section>
 
 </main>
 
-<!-- Footer -->
+<!-- FOOTER -->
 
 <footer class="nox-footer" id="footer">
 
-    <div class="footer-glow"></div>
+<div class="footer-glow"></div>
 
-    <div class="footer-container">
+<div class="footer-container">
 
-        <!-- Brand -->
-        <div class="footer-brand">
+<div class="footer-brand">
 
-            <a class="footer-logo" href="index.html">
-                NO<span>X</span>
-            </a>
+<a class="footer-logo" href="index.html">
+NO<span>X</span>
+</a>
 
-            <p class="footer-tagline">
-                سکوتی پیش از <em>درخشش</em>
-            </p>
+<p class="footer-tagline">
+سکوتی پیش از <em>درخشش</em>
+</p>
 
-            <p class="footer-description">
-                ما در NOX با ترکیب خلاقیت، فناوری و استراتژی،
-                تجربه‌های دیجیتال متمایز خلق می‌کنیم.
-            </p>
+<p class="footer-description">
+ما در NOX با ترکیب خلاقیت، فناوری و استراتژی،
+تجربه‌های دیجیتال متمایز خلق می‌کنیم.
+</p>
 
-            <div class="footer-socials">
-                <a href="https://www.instagram.com/noxagency1?" aria-label="Instagram" target="_blank" >اینستاگرام</a>
-                <a href="https://t.me/noxmarketDG" aria-label="Telegram" target="_blank">تلگرام</a>
-                <a href="https://github.com/maju021/" aria-label="GitHub" target="_blank">گیت هاب</a>
-            </div>
+<div class="footer-socials">
 
-        </div>
+<a href="https://www.instagram.com/noxagency1" aria-label="Instagram" target="_blank" rel="noopener noreferrer">اینستاگرام</a>
 
-        <!-- Navigation -->
-        <div class="footer-column">
+<a href="https://t.me/noxmarketDG" aria-label="Telegram" target="_blank" rel="noopener noreferrer">تلگرام</a>
 
-            <h3>دسترسی سریع</h3>
+<a href="https://github.com/maju021/" aria-label="GitHub" target="_blank" rel="noopener noreferrer">گیت‌هاب</a>
 
-            <a href="index.html">صفحه اصلی</a>
-            <a href="about.html">درباره NOX</a>
-            <a href="team.html">تیم ما</a>
-            <a href="portfolio.html">نمونه‌کارها</a>
-            <a href="contact.html">ارتباط با ما</a>
+</div>
 
-        </div>
+</div>
 
-        <!-- Services -->
-        <div class="footer-column">
+<div class="footer-column">
 
-            <h3>خدمات ما</h3>
+<h3>دسترسی سریع</h3>
 
-            <a href="services.html">طراحی وب‌سایت</a>
-            <a href="services.html">توسعه وب</a>
-            <a href="services.html">طراحی رابط کاربری UI/UX</a>
-            <a href="services.html">هویت بصری و برندینگ</a>
-            <a href="services.html">طراحی گرافیک</a>
-            <a href="services.html">تولید محتوای دیجیتال</a>
+<a href="index.html">صفحه اصلی</a>
+<a href="about.html">درباره NOX</a>
+<a href="team.html">تیم ما</a>
+<a href="portfolio.html">نمونه‌کارها</a>
+<a href="contact.html">ارتباط با ما</a>
 
-        </div>
+</div>
 
-        <!-- Contact -->
-        <div class="footer-column footer-contact">
+<div class="footer-column">
 
-            <h3>ارتباط با ما</h3>
+<h3>خدمات ما</h3>
 
-            <p>برای شروع یک همکاری جدید آماده‌ایم.</p>
+<a href="services.html">طراحی وب‌سایت</a>
+<a href="services.html">توسعه وب</a>
+<a href="services.html">طراحی UI/UX</a>
+<a href="services.html">هویت بصری و برندینگ</a>
+<a href="services.html">طراحی گرافیک</a>
+<a href="services.html">تولید محتوای دیجیتال</a>
 
-            <a class="footer-contact-link"
-               href="https://porsino.com/f/zpjzsrswsg">
-                شروع همکاری
-                <span>↗</span>
-            </a>
+</div>
 
-            <span class="footer-status">
-                <i></i>
-                آماده همکاری با شما
-            </span>
+<div class="footer-column footer-contact">
 
-        </div>
+<h3>ارتباط با ما</h3>
 
-    </div>
+<p>برای شروع یک همکاری جدید آماده‌ایم.</p>
 
-    <!-- Bottom -->
-    <div class="footer-bottom">
+<a class="footer-contact-link" href="https://porsino.com/f/zpjzsrswsg">
+شروع همکاری <span>↗</span>
+</a>
 
-        <p>
-            © 2026 NOX Agency. تمامی حقوق محفوظ است.
-        </p>
+<span class="footer-status">
+<i></i>
+آماده همکاری با شما
+</span>
 
-        <p class="footer-credit">
-            Designed & Developed by <span>NOX</span>
-        </p>
+</div>
 
-        <a href="#home" class="footer-top">
-            بازگشت به بالا <span>↑</span>
-        </a>
+</div>
 
-    </div>
+<div class="footer-bottom">
+
+<p>© 2026 NOX Agency. تمامی حقوق محفوظ است.</p>
+
+<p class="footer-credit">
+Designed & Developed by <span>NOX</span>
+</p>
+
+<a href="#home" class="footer-top">
+بازگشت به بالا <span>↑</span>
+</a>
+
+</div>
 
 </footer>
 
+<script>
 
+/* =================================
+   NOX INTERACTIONS
+================================= */
+
+/* SCROLL PROGRESS */
+
+const progress = document.getElementById('noxProgress');
+
+function updateProgress() {
+
+    const scrollTop = window.scrollY;
+
+    const scrollHeight =
+        document.documentElement.scrollHeight -
+        window.innerHeight;
+
+    const percentage =
+        scrollHeight > 0
+        ? (scrollTop / scrollHeight) * 100
+        : 0;
+
+    progress.style.width = percentage + '%';
+
+}
+
+window.addEventListener('scroll', updateProgress, {passive:true});
+
+
+/* REVEAL ANIMATION */
+
+const revealObserver = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting) {
+
+            entry.target.classList.add('show');
+
+            revealObserver.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold:0.12
+});
+
+document.querySelectorAll('.nox-reveal').forEach(element => {
+    revealObserver.observe(element);
+});
+
+
+/* PARTICLE SYSTEM */
+
+const canvas = document.getElementById('noxParticles');
+const ctx = canvas.getContext('2d');
+
+let particles = [];
+let animationFrame;
+
+const reducedMotion =
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function resizeCanvas() {
+
+    const rect = canvas.getBoundingClientRect();
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+
+    createParticles();
+
+}
+
+function createParticles() {
+
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+
+    const count = Math.min(
+        65,
+        Math.floor(width / 15)
+    );
+
+    particles = [];
+
+    for(let i = 0; i < count; i++) {
+
+        particles.push({
+
+            x:Math.random() * width,
+            y:Math.random() * height,
+
+            size:Math.random() * 1.7 + .4,
+
+            speedX:(Math.random() - .5) * .3,
+            speedY:(Math.random() - .5) * .3,
+
+            alpha:Math.random() * .5 + .15
+
+        });
+
+    }
+
+}
+
+function drawParticles() {
+
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+
+    ctx.clearRect(0,0,width,height);
+
+    particles.forEach((p,index) => {
+
+        p.x += p.speedX;
+        p.y += p.speedY;
+
+        if(p.x < 0 || p.x > width) p.speedX *= -1;
+        if(p.y < 0 || p.y > height) p.speedY *= -1;
+
+        ctx.beginPath();
+
+        ctx.arc(p.x,p.y,p.size,0,Math.PI * 2);
+
+        ctx.fillStyle = `rgba(185,110,255,${p.alpha})`;
+
+        ctx.fill();
+
+        for(let j = index + 1; j < particles.length; j++) {
+
+            const other = particles[j];
+
+            const dx = p.x - other.x;
+            const dy = p.y - other.y;
+
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if(distance < 100) {
+
+                ctx.beginPath();
+
+                ctx.moveTo(p.x,p.y);
+                ctx.lineTo(other.x,other.y);
+
+                ctx.strokeStyle =
+                    `rgba(168,85,247,${.10 * (1-distance/100)})`;
+
+                ctx.lineWidth = .6;
+
+                ctx.stroke();
+
+            }
+
+        }
+
+    });
+
+    if(!reducedMotion) {
+        animationFrame = requestAnimationFrame(drawParticles);
+    }
+
+}
+
+resizeCanvas();
+
+if(reducedMotion) {
+    drawParticles();
+} else {
+    drawParticles();
+}
+
+window.addEventListener('resize', () => {
+
+    cancelAnimationFrame(animationFrame);
+    resizeCanvas();
+
+    if(!reducedMotion) drawParticles();
+
+});
+
+
+/* BUTTON MICRO INTERACTION */
+
+document.querySelectorAll('.nox-btn').forEach(button => {
+
+    button.addEventListener('mousemove', event => {
+
+        if(reducedMotion) return;
+
+        const rect = button.getBoundingClientRect();
+
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        button.style.backgroundImage =
+            `radial-gradient(circle at ${x}px ${y}px,rgba(255,255,255,.13),transparent 100px)`;
+
+    });
+
+    button.addEventListener('mouseleave', () => {
+        button.style.backgroundImage = '';
+    });
+
+});
+
+
+/* CLEANUP */
+
+window.addEventListener('pagehide', () => {
+    cancelAnimationFrame(animationFrame);
+});
+
+</script>
 
 <script src="js/main.js" defer></script>
-<br>
+
 </body>
 </html>
