@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050407">
+  <meta name="description"
+    content="راهنمای همکاری با NOX؛ آژانس خدمات دیجیتال برای طراحی سایت، هویت بصری و توسعه برند کسب‌وکارها.">
+  <title>راهنمای همکاری | NOX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mentor.css">
+</head>
+<style>
+    /* NOX Mentor page - isolated styles, compatible with the main NOX stylesheet */
+.mentor-page {
+  --m-bg:#050407; --m-panel:#100b18; --m-purple:#9700ff; --m-lilac:#d3a0ff;
+  --m-text:#fbf8ff; --m-muted:#b7adc5; --m-border:rgba(192,132,252,.19);
+  font-family:'Vazirmatn',sans-serif; background:var(--m-bg); color:var(--m-text);
+}
+.mentor-page * { box-sizing:border-box; }
+.mentor-page a { color:inherit; text-decoration:none; }
+.mentor-wrap { width:min(1180px, calc(100% - 44px)); margin-inline:auto; }
+.mentor-header { position:sticky; top:0; z-index:90; background:rgba(5,4,9,.9); border-bottom:1px solid var(--m-border); backdrop-filter:blur(18px); }
+.mentor-nav { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:22px; }
+.mentor-logo { direction:ltr; font:800 30px 'Space Grotesk',sans-serif; letter-spacing:1px; }
+.mentor-logo span { color:var(--m-lilac); text-shadow:0 0 20px var(--m-purple); }
+.mentor-nav nav { display:flex; align-items:center; gap:clamp(12px,2vw,26px); white-space:nowrap; }
+.mentor-nav nav a { color:#a99fb5; font-size:12px; transition:.25s; }
+.mentor-nav nav a:hover,.mentor-nav nav a.active { color:#fff; }
+.mentor-nav-cta { padding:10px 17px; border:1px solid rgba(192,132,252,.4); border-radius:30px; font-size:12px; background:rgba(151,0,255,.12); white-space:nowrap; }
+.mentor-nav-cta span,.mentor-btn span { margin-right:8px; }
+.mentor-hero { position:relative; overflow:hidden; min-height:650px; display:flex; align-items:center; background:radial-gradient(ellipse at 18% 52%,rgba(116,0,205,.25),transparent 42%),linear-gradient(120deg,#050407,#0d0716 68%,#08040c); }
+.mentor-hero-grid { display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:35px; padding-block:90px; }
+.mentor-eyebrow,.mentor-kicker { color:var(--m-lilac); font-size:12px; font-weight:700; letter-spacing:.3px; }
+.mentor-eyebrow { display:flex; align-items:center; gap:10px; }
+.mentor-eyebrow i,.mentor-note-dot { width:7px; height:7px; border-radius:50%; background:#c084fc; box-shadow:0 0 13px #a855ff; }
+.mentor-hero h1 { margin:22px 0 18px; font-size:clamp(38px,5.5vw,68px); line-height:1.55; font-weight:800; }
+.mentor-hero h1 strong,.mentor-section h2 em,.mentor-final h2 em { color:var(--m-lilac); font-style:normal; text-shadow:0 0 35px rgba(151,0,255,.24); }
+.mentor-hero-copy>p { max-width:570px; color:var(--m-muted); line-height:2.2; font-size:15px; }
+.mentor-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+.mentor-btn { min-height:48px; display:inline-flex; align-items:center; justify-content:center; padding:0 23px; border-radius:30px; font:600 13px 'Vazirmatn',sans-serif; cursor:pointer; transition:.3s; }
+.mentor-btn.primary { color:#fff; background:linear-gradient(110deg,#6900c9,#a43bff); box-shadow:0 9px 28px rgba(139,0,255,.25); border:1px solid transparent; }
+.mentor-btn.secondary { color:#f7edff; border:1px solid rgba(192,132,252,.38); background:rgba(255,255,255,.025); }
+.mentor-btn:hover { transform:translateY(-3px); box-shadow:0 12px 32px rgba(139,0,255,.3); }
+.mentor-note { display:flex; align-items:center; gap:9px; color:#91869e; font-size:12px; margin-top:24px; }
+.mentor-hero-art { min-height:390px; position:relative; display:grid; place-items:center; }
+.mentor-orbit { position:absolute; width:min(360px,75vw); aspect-ratio:1; border:1px solid rgba(192,132,252,.25); border-radius:32%; transform:rotate(35deg); box-shadow:0 0 70px rgba(139,0,255,.1),inset 0 0 50px rgba(139,0,255,.06); animation:mentorFloat 8s ease-in-out infinite; }
+.orbit-two { width:min(270px,60vw); border-radius:50%; transform:rotate(-25deg); border-color:rgba(192,132,252,.16); animation-delay:-3s; }
+.mentor-core { width:190px; height:190px; border-radius:36px; display:flex; flex-direction:column; justify-content:center; align-items:center; background:radial-gradient(circle at 50% 35%,rgba(151,0,255,.34),rgba(15,9,24,.94) 70%); border:1px solid rgba(211,160,255,.5); box-shadow:0 0 80px rgba(139,0,255,.24),inset 0 0 35px rgba(192,132,252,.12); transform:rotate(-8deg); }
+.mentor-core span { font:800 54px 'Space Grotesk',sans-serif; letter-spacing:3px; text-shadow:0 0 30px #9700ff; }
+.mentor-core small { font:600 9px 'Space Grotesk',sans-serif; letter-spacing:2px; color:#c8a8e7; }
+.art-point { position:absolute; width:8px; height:8px; border-radius:50%; background:#d3a0ff; box-shadow:0 0 18px #9700ff; }
+.point-one { top:18%; right:23%; }.point-two { bottom:20%; left:18%; width:5px;height:5px; }.point-three { bottom:24%; right:18%; }
+.art-caption { position:absolute; bottom:10px; color:#8d7b9d; font:600 10px 'Space Grotesk',sans-serif; letter-spacing:2px; direction:ltr; }
+.art-caption b { color:#c084fc; padding:0 8px; }
+.mentor-section { padding:95px 0; border-top:1px solid rgba(192,132,252,.1); }
+.intro-section { background:linear-gradient(110deg,rgba(18,10,28,.55),transparent); }
+.intro-grid,.mentor-section-head,.faq-grid { display:grid; grid-template-columns:1fr .85fr; gap:65px; align-items:center; }
+.mentor-section h2,.mentor-final h2 { font-size:clamp(27px,3.8vw,43px); line-height:1.8; margin:15px 0 0; }
+.mentor-muted { color:var(--m-muted); line-height:2.25; font-size:14px; margin:0; }
+.services-section { background:radial-gradient(ellipse at 80% 10%,rgba(90,0,150,.12),transparent 40%),#08060d; }
+.mentor-section-head { margin-bottom:38px; }
+.mentor-services { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
+.mentor-service-card { min-height:230px; position:relative; padding:23px 21px; border:1px solid var(--m-border); border-radius:18px; background:linear-gradient(145deg,rgba(29,17,43,.9),rgba(10,7,15,.95)); transition:transform .35s,border-color .35s,box-shadow .35s; overflow:hidden; }
+.mentor-service-card:before { content:""; position:absolute; inset:0 auto auto 0; width:0;height:2px;background:#d3a0ff;box-shadow:0 0 15px #9700ff;transition:width .35s; }
+.mentor-service-card:hover { transform:translateY(-6px); border-color:rgba(211,160,255,.65); box-shadow:0 18px 42px rgba(0,0,0,.3),0 0 25px rgba(139,0,255,.12); }
+.mentor-service-card:hover:before { width:100%; }
+.mentor-service-card.featured { background:radial-gradient(circle at 100% 0,rgba(151,0,255,.2),transparent 55%),linear-gradient(145deg,#21132f,#0c0812); }
+.service-index { position:absolute; left:20px; top:18px; color:#776687; font:600 11px 'Space Grotesk',sans-serif; }
+.service-icon { display:grid; place-items:center; width:43px;height:43px; border-radius:13px; color:#d3a0ff; background:rgba(151,0,255,.13); border:1px solid rgba(192,132,252,.22); font:700 19px 'Space Grotesk',sans-serif; }
+.mentor-service-card h3 { font-size:16px; margin:18px 0 8px; }
+.mentor-service-card p { color:#a99fb5; font-size:12px; line-height:2; margin:0 0 17px; }
+.service-link { display:inline-flex; gap:9px; color:#d3a0ff; font-size:11px; }
+.mentor-service-foot { display:flex; justify-content:space-between; gap:15px; align-items:center; padding:20px 4px 0; color:#a99fb5; font-size:12px; }
+.mentor-service-foot a,.mentor-text-link { color:#d3a0ff; }
+.mentor-steps { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-top:45px; }
+.mentor-step { min-height:205px; padding:22px 17px; border:1px solid var(--m-border); border-radius:16px; background:rgba(19,12,28,.72); }
+.mentor-step>b { color:#d3a0ff; font:700 27px 'Space Grotesk',sans-serif; text-shadow:0 0 20px rgba(151,0,255,.35); }
+.mentor-step h3 { font-size:14px; margin:18px 0 9px; }
+.mentor-step p { color:#a99fb5; font-size:12px; line-height:2; margin:0; }
+.details-section { background:linear-gradient(130deg,#0b0711,#10091a); }
+.details-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.details-card { padding:35px; border:1px solid var(--m-border); border-radius:20px; background:rgba(22,13,33,.75); }
+.details-card-alt { background:radial-gradient(circle at 100% 0,rgba(151,0,255,.15),transparent 55%),rgba(22,13,33,.75); }
+.details-card h2 { font-size:29px; margin:15px 0; }
+.details-card p { color:var(--m-muted); font-size:13px; line-height:2.2; margin:0 0 23px; }
+.mentor-text-link { font-size:12px; }
+.faq-grid { align-items:start; }
+.mentor-faq details { border-bottom:1px solid var(--m-border); padding:19px 0; }
+.mentor-faq summary { cursor:pointer; list-style:none; font-size:14px; font-weight:600; display:flex; justify-content:space-between; gap:15px; }
+.mentor-faq summary::-webkit-details-marker { display:none; }
+.mentor-faq summary:after { content:"+"; color:#d3a0ff; font:22px 'Space Grotesk',sans-serif; }
+.mentor-faq details[open] summary:after { content:"−"; }
+.mentor-faq details p { color:var(--m-muted); font-size:12px; line-height:2.2; margin:13px 0 0; }
+.mentor-final { padding:90px 0; text-align:center; background:radial-gradient(ellipse at 50% 100%,rgba(112,0,190,.25),transparent 60%),#08060d; border-top:1px solid var(--m-border); }
+.mentor-final h2 { margin:12px 0; }
+.mentor-final p { color:var(--m-muted); font-size:13px; margin:0 0 25px; }
+.mentor-footer { padding:30px 0; border-top:1px solid var(--m-border); background:#050407; }
+.mentor-footer-inner { display:flex; align-items:center; justify-content:space-between; gap:22px; flex-wrap:wrap; }
+.mentor-footer p { color:#8d8498; font-size:11px; margin:6px 0 0; }
+.mentor-footer-links { display:flex; gap:20px; flex-wrap:wrap; }
+.mentor-footer-links a,.mentor-footer small { color:#93899e; font-size:11px; }
+.mentor-contact { position:fixed; z-index:120; left:22px; bottom:22px; direction:rtl; }
+.contact-fab { display:flex; align-items:center; gap:10px; min-height:52px; padding:0 18px; border:1px solid rgba(211,160,255,.48); border-radius:30px; color:#fff; background:linear-gradient(110deg,#6500c8,#9700ff); box-shadow:0 10px 35px rgba(89,0,150,.4); font:600 12px 'Vazirmatn',sans-serif; cursor:pointer; }
+.fab-icon { font-size:19px; }
+.contact-panel { position:absolute; left:0; bottom:65px; width:min(330px,calc(100vw - 32px)); padding:16px; border:1px solid rgba(192,132,252,.3); border-radius:18px; background:rgba(13,9,20,.97); box-shadow:0 18px 60px rgba(0,0,0,.55),0 0 35px rgba(139,0,255,.15); backdrop-filter:blur(18px); }
+.contact-panel[hidden] { display:none; }
+.contact-panel-head { display:flex; justify-content:space-between; align-items:center; padding:3px 3px 13px; border-bottom:1px solid var(--m-border); margin-bottom:7px; }
+.contact-panel-head b,.contact-panel-head small { display:block; }
+.contact-panel-head b { font-size:13px; }
+.contact-panel-head small { color:#9c91a8; font-size:10px; margin-top:4px; }
+.contact-close { width:30px;height:30px;border:1px solid var(--m-border);border-radius:50%;background:#1b1027;color:#fff;font-size:19px;cursor:pointer; }
+.contact-panel>a { display:flex; align-items:center; gap:11px; padding:11px 5px; border-bottom:1px solid rgba(192,132,252,.09); }
+.contact-panel>a:last-child { border-bottom:0; }
+.contact-panel>a>span:nth-child(2) { flex:1; }
+.contact-panel>a b,.contact-panel>a small { display:block; }
+.contact-panel>a b { font-size:12px; }
+.contact-panel>a small { color:#a99fb5; font-size:10px; margin-top:3px; direction:ltr; text-align:right; }
+.contact-panel>a i { color:#d3a0ff; font-style:normal; }
+.contact-symbol { display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:rgba(151,0,255,.14);color:#d3a0ff;font:700 11px 'Space Grotesk',sans-serif; }
+@keyframes mentorFloat { 0%,100% { transform:rotate(35deg) translateY(0); } 50% { transform:rotate(39deg) translateY(-10px); } }
+@media (max-width:1000px) {
+  .mentor-nav { flex-wrap:wrap; padding-block:10px; gap:8px 14px; }
+  .mentor-nav nav { order:3; width:100%; overflow-x:auto; padding:4px 0 7px; scrollbar-width:none; }
+  .mentor-nav nav::-webkit-scrollbar { display:none; }
+  .mentor-nav nav a { flex:0 0 auto; }
+  .mentor-hero-grid { grid-template-columns:1fr  .8fr; }
+  .mentor-services { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .mentor-steps { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (max-width:650px) {
+  .mentor-wrap { width:calc(100% - 34px); }
+  .mentor-nav { min-height:0; }
+  .mentor-logo { font-size:26px; }
+  .mentor-nav-cta { padding:8px 12px; font-size:11px; }
+  .mentor-nav nav { gap:20px; }
+  .mentor-nav nav a { font-size:11px; }
+  .mentor-hero { min-height:0; }
+  .mentor-hero-grid { display:flex; flex-direction:column; align-items:stretch; gap:4px; padding-block:65px 48px; }
+  .mentor-hero h1 { font-size:clamp(36px,10vw,49px); line-height:1.55; margin-top:18px; }
+  .mentor-hero-copy>p { font-size:13px; line-height:2.15; }
+  .mentor-hero-art { min-height:260px; margin-top:6px; }
+  .mentor-orbit { width:220px; }
+  .orbit-two { width:165px; }
+  .mentor-core { width:135px;height:135px;border-radius:28px; }
+  .mentor-core span { font-size:40px; }
+  .art-caption { bottom:0; font-size:8px; }
+  .mentor-section { padding:65px 0; }
+  .intro-grid,.mentor-section-head,.faq-grid { grid-template-columns:1fr; gap:18px; }
+  .mentor-section h2 { font-size:28px; line-height:1.8; }
+  .mentor-muted { font-size:12px; }
+  .mentor-section-head { margin-bottom:25px; }
+  .mentor-services { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .mentor-service-card { min-height:218px; padding:17px 13px; border-radius:15px; }
+  .service-icon { width:37px;height:37px; }
+  .mentor-service-card h3 { font-size:13px; line-height:1.8; margin-top:14px; }
+  .mentor-service-card p { font-size:10px; line-height:1.9; }
+  .service-index { left:12px; top:12px; font-size:9px; }
+  .service-link { font-size:10px; }
+  .mentor-service-foot { align-items:flex-start; flex-direction:column; font-size:11px; }
+  .mentor-steps { grid-template-columns:1fr; gap:10px; margin-top:27px; }
+  .mentor-step { min-height:0; display:flex; align-items:flex-start; gap:17px; padding:17px; }
+  .mentor-step>b { font-size:22px; min-width:35px; }
+  .mentor-step h3 { margin:1px 0 5px; }
+  .mentor-step p { font-size:11px; }
+  .details-grid { grid-template-columns:1fr; }
+  .details-card { padding:24px 20px; }
+  .details-card h2 { font-size:25px; }
+  .mentor-final { padding:65px 0; }
+  .mentor-footer-inner { align-items:flex-start; flex-direction:column; }
+  .mentor-footer-links { gap:13px 18px; }
+  .mentor-contact { left:12px; bottom:calc(12px + env(safe-area-inset-bottom)); }
+  .contact-fab { min-height:48px; padding:0 15px; font-size:11px; }
+  .contact-panel { bottom:59px; }
+}
+@media (max-width:360px) {
+  .mentor-services { gap:8px; }
+  .mentor-service-card { padding:14px 10px; }
+  .mentor-service-card h3 { font-size:12px; }
+  .mentor-nav nav { gap:15px; }
+  .mentor-nav nav a { font-size:10px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .mentor-page *, .mentor-page *:before, .mentor-page *:after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; }
+}
+
+/* Team preview and portfolio bridge */
+.team-preview-section { background:linear-gradient(180deg,#08060d,#0c0712); }
+.mentor-team-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.mentor-person { min-height:310px; position:relative; overflow:hidden; border:1px solid var(--m-border); border-radius:18px; background-color:#160d21; background-size:cover; background-position:center; }
+.mentor-person:after { content:""; position:absolute; inset:35% 0 0; background:linear-gradient(transparent,rgba(5,4,7,.96)); }
+.person-majed { background-image:linear-gradient(to top,#050407 0%,transparent 75%),url("../imgs/maju.jpg"); }
+.person-iman { background-image:linear-gradient(to top,#050407 0%,transparent 75%),url("../imgs/iman.jpg"); }
+.person-hesam { background-image:linear-gradient(to top,#050407 0%,transparent 75%),url("../imgs/hesam.jpg"); }
+.mentor-person>div { position:absolute; z-index:2; right:20px; bottom:18px; }
+.mentor-person h3 { font-size:17px; margin:0 0 4px; }
+.mentor-person span { color:#d3a0ff; font-size:11px; }
+.mentor-portfolio-link { margin-top:22px; padding:22px 24px; display:flex; justify-content:space-between; align-items:center; gap:18px; border:1px solid var(--m-border); border-radius:17px; background:rgba(151,0,255,.07); }
+.mentor-portfolio-link h3 { margin:7px 0 0; font-size:17px; }
+@media(max-width:650px) {
+  .mentor-team-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .mentor-person { min-height:245px; border-radius:15px; }
+  .mentor-person:last-child { grid-column:1/-1; min-height:260px; }
+  .mentor-person>div { right:13px; bottom:13px; }
+  .mentor-person h3 { font-size:14px; }
+  .mentor-person span { font-size:10px; }
+  .mentor-portfolio-link { align-items:flex-start; flex-direction:column; padding:18px; }
+  .mentor-portfolio-link h3 { font-size:15px; }
+}
+
+</style>
+<body class="mentor-page">
+  <header class="mentor-header">
+    <div class="mentor-wrap mentor-nav">
+      <a class="mentor-logo" href="index.html" aria-label="NOX خانه">NOX<span></span></a>
+      <nav aria-label="ناوبری اصلی">
+        <a href="index.html">خانه</a>
+        <a class="active" href="mentor.html">راهنمایی </a>
+        <a href="about.html">درباره ما</a>
+        <a href="services.html">خدمات</a>
+        <a href="portfolio.html">نمونه‌کارها</a>
+        <a href="team.html">تیم ما</a>
+        <a href="contact.html">تماس با ما</a>
+      </nav>
+      <a class="mentor-nav-cta" href="https://porsino.com/f/zpjzsrswsg" target="_blank" rel="noopener">ثبت درخواست
+        <span>↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="mentor-hero">
+      <div class="mentor-wrap mentor-hero-grid">
+        <div class="mentor-hero-copy">
+          <span class="mentor-eyebrow"><i></i> مرکز راهنمای همکاری NOX</span>
+          <h1>ایده‌ات را به<br><strong>یک برند ماندگار</strong> تبدیل کن.</h1>
+          <p>NOX یک آژانس خدمات دیجیتال است که به کسب‌وکارها کمک می‌کند حضور حرفه‌ای‌تری در فضای آنلاین بسازند؛ از طراحی
+            وب‌سایت تا شکل‌دادن به هویت برند.</p>
+          <div class="mentor-actions">
+            <a class="mentor-btn primary" href="https://porsino.com/f/zpjzsrswsg" target="_blank" rel="noopener">شروع
+              ثبت سفارش <span>↗</span></a>
+            <a class="mentor-btn secondary" href="#how">مراحل همکاری</a>
+          </div>
+          <div class="mentor-note"><span class="mentor-note-dot"></span> مشاوره اولیه پیش از سفارش رایگان است.</div>
+        </div>
+        <div class="mentor-hero-art" aria-hidden="true">
+          <div class="mentor-orbit orbit-one"></div>
+          <div class="mentor-orbit orbit-two"></div>
+          <div class="mentor-core"><span>NOX</span><small>DIGITAL AGENCY</small></div>
+          <i class="art-point point-one"></i><i class="art-point point-two"></i><i class="art-point point-three"></i>
+          <div class="art-caption">IDEA <b>→</b> IDENTITY <b>→</b> IMPACT</div>
+        </div>
+      </div>
+      <div class="mentor-hero-bottom"></div>
+    </section>
+
+    <section class="mentor-section intro-section">
+      <div class="mentor-wrap intro-grid">
+        <div>
+          <span class="mentor-kicker">01 / درباره NOX</span>
+          <h2>ما فقط یک پروژه تحویل نمی‌دهیم؛<br><em>برای رشد برندت مسیر می‌سازیم.</em></h2>
+        </div>
+        <p class="mentor-muted">تمرکز اصلی NOX طراحی وب‌سایت و کمک به تبدیل کسب‌وکارها به برندهایی شناخته‌شده‌تر است. در
+          کنار آن، خدمات دیجیتال موردنیاز کسب‌وکار را در یک مجموعه ارائه می‌کنیم. تمام مراحل پروژه توسط اعضای تیم خود
+          NOX انجام می‌شود.</p>
+      </div>
+    </section>
+
+    <section class="mentor-section services-section" id="services">
+      <div class="mentor-wrap">
+        <div class="mentor-section-head">
+          <div><span class="mentor-kicker">02 / خدمات ما</span>
+            <h2>برای حضوری حرفه‌ای‌تر<br><em>در دنیای دیجیتال</em></h2>
+          </div>
+          <p class="mentor-muted">خدمت موردنیازت را انتخاب کن و برای بررسی جزئیات، درخواستت را ثبت کن.</p>
+        </div>
+        <div class="mentor-services">
+          <a class="mentor-service-card featured" href="https://porsino.com/f/zpjzsrswsg" target="_blank"
+            rel="noopener">
+            <span class="service-index">01</span><span class="service-icon">⌘</span>
+            <h3>طراحی وب‌سایت اختصاصی</h3>
+            <p>طراحی و توسعه وب‌سایت متناسب با هدف و نیاز کسب‌وکار.</p><span class="service-link">ثبت درخواست
+              <b>↗</b></span>
+          </a>
+          <a class="mentor-service-card" href="https://porsino.com/f/zpjzsrswsg" target="_blank" rel="noopener">
+            <span class="service-index">02</span><span class="service-icon">▦</span>
+            <h3>فروشگاه اینترنتی</h3>
+            <p>ساخت بستر آنلاین برای معرفی و فروش محصولات.</p><span class="service-link">ثبت درخواست <b>↗</b></span>
+          </a>
+          <a class="mentor-service-card" href="https://porsino.com/f/zpjzsrswsg" target="_blank" rel="noopener">
+            <span class="service-index">03</span><span class="service-icon">〈/〉</span>
+            <h3>برنامه‌نویسی و توسعه وب</h3>
+            <p>پیاده‌سازی قابلیت‌ها و توسعه فنی وب‌سایت‌ها.</p><span class="service-link">ثبت درخواست <b>↗</b></span>
+          </a>
+          <a class="mentor-service-card" href="https://porsino.com/f/zpjzsrswsg" target="_blank" rel="noopener">
+            <span class="service-index">04</span><span class="service-icon">✳</span>
+            <h3>لوگو و هویت بصری</h3>
+            <p>ساخت هویت دیداری منسجم و قابل تشخیص برای برند.</p><span class="service-link">ثبت درخواست <b>↗</b></span>
+          </a>
+          <a class="mentor-service-card" href="https://porsino.com/f/zpjzsrswsg" target="_blank" rel="noopener">
+            <span class="service-index">05</span><span class="service-icon">▧</span>
+            <h3>طراحی گرافیک و بنر</h3>
+            <p>طراحی اقلام گرافیکی موردنیاز برای ارتباط با مخاطب.</p><span class="service-link">ثبت درخواست
+              <b>↗</b></span>
+          </a>
+          <a class="mentor-service-card" href="https://porsino.com/f/zpjzsrswsg" target="_blank" rel="noopener">
+            <span class="service-index">06</span><span class="service-icon">▶</span>
+            <h3>تدوین و تولید محتوای ویدئویی</h3>
+            <p>تدوین و آماده‌سازی محتوای بصری برای انتشار.</p><span class="service-link">ثبت درخواست <b>↗</b></span>
+          </a>
+          <a class="mentor-service-card" href="https://porsino.com/f/zpjzsrswsg" target="_blank" rel="noopener">
+            <span class="service-index">07</span><span class="service-icon">◎</span>
+            <h3>مدیریت شبکه‌های اجتماعی</h3>
+            <p>کمک به حضور منظم‌تر و حرفه‌ای‌تر در شبکه‌های اجتماعی.</p><span class="service-link">ثبت درخواست
+              <b>↗</b></span>
+          </a>
+          <a class="mentor-service-card" href="https://porsino.com/f/zpjzsrswsg" target="_blank" rel="noopener">
+            <span class="service-index">08</span><span class="service-icon">⌁</span>
+            <h3>مشاوره و راهنمایی دیجیتال</h3>
+            <p>بررسی نیازها و انتخاب مسیر مناسب برای کسب‌وکار.</p><span class="service-link">ثبت درخواست <b>↗</b></span>
+          </a>
+          <a class="mentor-service-card" href="https://porsino.com/f/zpjzsrswsg" target="_blank" rel="noopener">
+            <span class="service-index">09</span><span class="service-icon">↻</span>
+            <h3>پشتیبانی و نگهداری وب‌سایت</h3>
+            <p>رسیدگی و نگهداری فنی وب‌سایت پس از تحویل، طبق توافق.</p><span class="service-link">ثبت درخواست
+              <b>↗</b></span>
+          </a>
+          <a class="mentor-service-card" href="https://porsino.com/f/zpjzsrswsg" target="_blank" rel="noopener">
+            <span class="service-index">10</span><span class="service-icon">✧</span>
+            <h3>راهکارهای هوش مصنوعی</h3>
+            <p>بررسی و ساخت راهکارهای هوشمند، از جمله پاسخ‌گویی به مشتریان.</p><span class="service-link">ثبت درخواست
+              <b>↗</b></span>
+          </a>
+        </div>
+        <div class="mentor-service-foot"><span>خدمت دیگری مدنظرت است؟</span><a href="https://porsino.com/f/zpjzsrswsg"
+            target="_blank" rel="noopener">نیازت را در فرم توضیح بده <b>↗</b></a></div>
+      </div>
+    </section>
+
+    <section class="mentor-section process-section" id="how">
+      <div class="mentor-wrap">
+        <div class="mentor-section-head">
+          <div><span class="mentor-kicker">03 / مسیر همکاری</span>
+            <h2>از درخواست تا تحویل،<br><em>قدم‌به‌قدم کنار تو هستیم.</em></h2>
+          </div>
+          <p class="mentor-muted">فرآیند همکاری شفاف است تا پیش از شروع پروژه، نیازها و چارچوب کار مشخص باشند.</p>
+        </div>
+        <div class="mentor-steps">
+          <article class="mentor-step"><b>01</b>
+            <div>
+              <h3>ثبت درخواست</h3>
+              <p>فرم ثبت سفارش را تکمیل می‌کنی و درباره کسب‌وکار و نیازت توضیح می‌دهی.</p>
+            </div>
+          </article>
+          <article class="mentor-step"><b>02</b>
+            <div>
+              <h3>بررسی نیاز مشتری</h3>
+              <p>تیم NOX درخواست را بررسی می‌کند تا ابعاد و هدف پروژه روشن شود.</p>
+            </div>
+          </article>
+          <article class="mentor-step"><b>03</b>
+            <div>
+              <h3>مشاوره و تعیین هزینه</h3>
+              <p>راهکار پیشنهادی و هزینه با توجه به امکانات و پیچیدگی پروژه مشخص می‌شود.</p>
+            </div>
+          </article>
+          <article class="mentor-step"><b>04</b>
+            <div>
+              <h3>توافق و شروع پروژه</h3>
+              <p>پس از توافق درباره جزئیات، اجرای پروژه آغاز می‌شود.</p>
+            </div>
+          </article>
+          <article class="mentor-step"><b>05</b>
+            <div>
+              <h3>تحویل و پشتیبانی</h3>
+              <p>پروژه تحویل داده می‌شود و پشتیبانی طبق توافق انجام خواهد شد.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="mentor-section details-section">
+      <div class="mentor-wrap details-grid">
+        <div class="details-card">
+          <span class="mentor-kicker">مشاوره پیش از سفارش</span>
+          <h2>هنوز مطمئن نیستی<br><em>چه چیزی لازم داری؟</em></h2>
+          <p>پیش از ثبت سفارش می‌توانی به‌صورت رایگان درباره نیاز کسب‌وکارت مشاوره بگیری و مسیر مناسب را بررسی کنی.</p>
+          <button class="mentor-btn secondary" type="button" data-open-contact>ارتباط با راهنمای NOX</button>
+        </div>
+        <div class="details-card details-card-alt">
+          <span class="mentor-kicker">هزینه پروژه</span>
+          <h2>قیمت بر اساس<br><em>نیاز واقعی پروژه</em></h2>
+          <p>هزینه ثابت یکسانی برای همه پروژه‌ها در نظر گرفته نمی‌شود. امکانات، زمان و پیچیدگی کار پس از بررسی درخواست،
+            مبنای اعلام هزینه خواهد بود.</p>
+          <a class="mentor-text-link" href="https://porsino.com/f/zpjzsrswsg" target="_blank" rel="noopener">شرح پروژه و
+            دریافت برآورد <b>↗</b></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="mentor-section faq-section">
+      <div class="mentor-wrap faq-grid">
+        <div><span class="mentor-kicker">04 / سؤالات متداول</span>
+          <h2>پاسخ چند<br><em>سؤال مهم</em></h2>
+          <p class="mentor-muted">اگر پاسخ سؤال خودت را پیدا نکردی، با راهنمای NOX ارتباط بگیر.</p>
+        </div>
+        <div class="mentor-faq">
+          <details>
+            <summary>آیا فقط طراحی سایت انجام می‌دهید؟</summary>
+            <p>خیر. NOX خدمات دیجیتال متنوعی از جمله طراحی سایت، هویت بصری، گرافیک، تدوین ویدئو، مدیریت شبکه‌های اجتماعی
+              و راهکارهای هوش مصنوعی ارائه می‌کند.</p>
+          </details>
+          <details>
+            <summary>آیا مشاوره قبل از سفارش هزینه دارد؟</summary>
+            <p>خیر. مشاوره اولیه پیش از ثبت سفارش رایگان است.</p>
+          </details>
+          <details>
+            <summary>هزینه پروژه چطور محاسبه می‌شود؟</summary>
+            <p>هزینه با توجه به امکانات موردنیاز و پیچیدگی پروژه، پس از بررسی درخواست مشخص می‌شود.</p>
+          </details>
+          <details>
+            <summary>چه کسی پروژه را اجرا می‌کند؟</summary>
+            <p>تمام خدمات توسط اعضای تیم خود NOX انجام می‌شود.</p>
+          </details>
+          <details>
+            <summary>از شهرهای دیگر ایران هم می‌توان سفارش داد؟</summary>
+            <p>بله. امکان ثبت درخواست از سراسر ایران وجود دارد.</p>
+          </details>
+          <details>
+            <summary>چطور سفارش خودم را ثبت کنم؟</summary>
+            <p>روی دکمه ثبت سفارش بزن و فرم آنلاین NOX را تکمیل کن. تیم پس از بررسی درخواست با تو هماهنگ می‌شود.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="mentor-final">
+      <div class="mentor-wrap mentor-final-inner">
+        <span class="mentor-kicker">READY TO BUILD?</span>
+        <h2>شروع یک مسیر تازه<br><em>از همین‌جا است.</em></h2>
+        <p>نیاز کسب‌وکارت را بنویس؛ بررسی و مشاوره اولیه را با NOX شروع کن.</p>
+        <a class="mentor-btn primary" href="https://porsino.com/f/zpjzsrswsg" target="_blank" rel="noopener">رفتن به فرم
+          ثبت سفارش <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mentor-footer">
+    <div class="mentor-wrap mentor-footer-inner">
+      <div><a class="mentor-logo" href="index.html">NOX<span>.</span></a>
+        <p>از تاریکی شروع کردیم؛ برای ساختن چیزی که دیده شود.</p>
+      </div>
+      <div class="mentor-footer-links"><a href="index.html">خانه</a><a href="services.html">خدمات</a><a
+          href="portfolio.html">نمونه‌کارها</a><a href="contact.html">تماس با ما</a></div>
+      <small>© NOX Digital Agency</small>
+    </div>
+  </footer>
+
+  <div class="mentor-contact" data-contact-root>
+    <div class="contact-panel" id="mentorContactPanel" hidden>
+      <div class="contact-panel-head">
+        <div><b>ارتباط با راهنمای NOX</b><small>روش دلخواهت را انتخاب کن</small></div><button type="button"
+          class="contact-close" aria-label="بستن" data-close-contact>×</button>
+      </div>
+      <a href="https://t.me/MAJU021" target="_blank" rel="noopener"><span
+          class="contact-symbol">TG</span><span><b>تلگرام</b><small>@MAJU021</small></span><i>↗</i></a>
+      <a href="https://wa.me/989960596204" target="_blank" rel="noopener"><span
+          class="contact-symbol">WA</span><span><b>واتساپ</b><small>0996 059 6204</small></span><i>↗</i></a>
+      <a href="mailto:majuhesam@gmail.com"><span
+          class="contact-symbol">@</span><span><b>ایمیل</b><small>majuhesam@gmail.com</small></span><i>↗</i></a>
+      <a href="https://ble.ir/mrmaju" target="_blank" rel="noopener"><span
+          class="contact-symbol">B</span><span><b>بله</b><small>@mrmaju</small></span><i>↗</i></a>
+    </div>
+    <button class="contact-fab" type="button" aria-expanded="false" aria-controls="mentorContactPanel"
+      data-open-contact><span class="fab-icon">✦</span><span>صحبت با راهنمای NOX</span></button>
+  </div>
+
+  <script src="js/mentor.js"></script>
+</body>
+
+</html>
