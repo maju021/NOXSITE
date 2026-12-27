@@ -1,0 +1,32 @@
+(function () {
+  "use strict";
+  var form = document.querySelector("#estimate-form");
+  var result = document.querySelector("#estimate-result");
+  if (!form || !result) return;
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var data = new FormData(form);
+    var service = String(data.get("service") || "");
+    var volume = String(data.get("volume") || "");
+    var complexity = String(data.get("complexity") || "");
+    var notes = String(data.get("notes") || "").trim();
+    result.innerHTML = "";
+    var eyebrow = document.createElement("p");
+    eyebrow.className = "eyebrow";
+    eyebrow.textContent = "PRELIMINARY SCOPE";
+    var heading = document.createElement("h3");
+    heading.textContent = "خلاصه درخواست شما";
+    var summary = document.createElement("div");
+    summary.className = "estimate-summary";
+    summary.textContent = "خدمت: " + service + " | حجم: " + volume + " | پیچیدگی: " + complexity + (notes ? " | توضیحات: " + notes : "");
+    var note = document.createElement("p");
+    note.textContent = "این خروجی برآورد دامنه کار است، نه قیمت قطعی. برای نمایش مبلغ باید نرخ پایه هر خدمت، هزینه زمانی نقش‌های تیم، ظرفیت اجرا و حاشیه سود تأیید شود.";
+    var amount = document.createElement("strong");
+    amount.textContent = "مبلغ: در انتظار تأیید تعرفه داخلی";
+    var link = document.createElement("a");
+    link.className = "button";
+    link.href = "contact.html";
+    link.textContent = "ارسال درخواست برای قیمت دقیق ↗";
+    result.append(eyebrow, heading, summary, note, amount, link);
+  });
+})();
