@@ -33,9 +33,9 @@ if(calc){
    else if(type==="motion")description=fmt(qty)+" خروجی موشن";
    else description="سطح پایه خدمت؛ دامنه خروجی در قرارداد مشخص می‌شود";
   }
-  low*=scale;high*=scale;estimate.textContent=fmt(low)+" تا "+fmt(high)+" میلیون تومان";note.textContent=description+" · پیچیدگی "+(scale===1?"ساده":scale===1.2?"متوسط":"زیاد");
+  low*=scale;high*=scale;estimate.textContent=fmt(low)+" تا "+fmt(high)+" میلیون تومان";note.textContent=description+" · پیچیدگی "+(scale===1?"ساده":scale===1.2?"متوسط":"زیاد");const link=calc.querySelector("[data-estimate-link]");if(link){const params=new URLSearchParams({service:type,plan:plan?.value||"",pages:pages?.value||"",volume:volume?.value||"",complexity:String(scale),estimate:estimate.textContent,estimateNote:description});link.href="contact.html?"+params.toString()}
  }
- function updateFields(){const website=service.value==="website";webFields.hidden=!website;volumeFields.hidden=website;update()}
+ function updateFields(){const website=service.value==="website";webFields.hidden=!website;volumeFields.hidden=website||!["video","motion","banner"].includes(service.value);update()}
  [service,plan,pages,volume,complexity].forEach(el=>el&&el.addEventListener("input",update));calc.querySelectorAll("[data-calc-extra]").forEach(el=>el.addEventListener("change",update));service.addEventListener("change",updateFields);updateFields();
 }
 const form=document.querySelector("[data-inquiry-form]");
@@ -45,6 +45,6 @@ if(form){
  form.querySelector("[data-next]").addEventListener("click",()=>{const required=[...panels[0].querySelectorAll("[required]")];const invalid=required.find(el=>!el.checkValidity());if(invalid){invalid.reportValidity();return}showStep(2)});
  form.querySelector("[data-back]").addEventListener("click",()=>showStep(1));
  form.addEventListener("submit",event=>{event.preventDefault();const data=new FormData(form);const fields=[["نام",data.get("name")],["کسب‌وکار",data.get("business")],["راه ارتباطی",data.get("reply")],["خدمت",data.get("service")],["بودجه",data.get("budget")],["زمان",data.get("timeline")],["توضیحات",data.get("details")]];const body=fields.map(([key,value])=>key+": "+(value||"ثبت نشده")).join("\n");const subject=encodeURIComponent("درخواست همکاری جدید با NOX");const mailBody=encodeURIComponent(body);feedback.textContent="درخواست آماده شد. برنامه ایمیل برای ارسال باز می‌شود؛ تا زمان ارسال، این صفحه اطلاعاتی ذخیره نمی‌کند.";window.location.href="mailto:majuhesam@gmail.com?subject="+subject+"&body="+mailBody});
- const params=new URLSearchParams(location.search);const requested=params.get("service");if(requested==="website")form.querySelector('[name="service"]').value="طراحی وب‌سایت";
+ const params=new URLSearchParams(location.search);const requested=params.get("service");const serviceNames={website:"طراحی وب‌سایت",brand:"لوگو و هویت بصری",social:"مدیریت شبکه‌های اجتماعی",video:"تدوین ویدئو",motion:"موشن‌گرافیک",banner:"بنر و محتوای تبلیغاتی",ads:"مدیریت تبلیغات دیجیتال"};if(serviceNames[requested])form.querySelector('[name="service"]').value=serviceNames[requested];const estimate=params.get("estimate");const estimateNote=params.get("estimateNote");if(estimate){const details=form.querySelector('[name="details"]');details.value="برآورد اولیه از محاسبه‌گر NOX: "+estimate+(estimateNote?" ("+estimateNote+")":"")+(params.get("plan")?"؛ پلن: "+params.get("plan"):"")+(params.get("pages")?"؛ تعداد صفحات: "+params.get("pages"):"")+".\n\nنیازهای تکمیلی: ";}
 }
 })();
