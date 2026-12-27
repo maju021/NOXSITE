@@ -1,5 +1,50 @@
-(function () {
-  "use strict";
-  // This file intentionally contains no fabricated testimonials or demo customer data.
-  // Page-specific interactions should be added only when they provide a real function.
+(function(){
+"use strict";
+const root=document.documentElement;
+const toast=document.querySelector("[data-toast]");
+let toastTimer;
+function notify(message){if(!toast)return;toast.textContent=message;toast.classList.add("is-visible");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("is-visible"),2600)}
+let savedTheme="dark";try{savedTheme=localStorage.getItem("nox-theme")||"dark"}catch(e){}
+function setTheme(theme){root.dataset.theme=theme;try{localStorage.setItem("nox-theme",theme)}catch(e){}const icon=document.querySelector("[data-theme-icon]");if(icon)icon.textContent=theme==="dark"?"☾":"☀";const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==="dark"?"#09090d":"#f7f6f9"}
+setTheme(savedTheme);
+document.querySelectorAll("[data-theme-toggle]").forEach(button=>button.addEventListener("click",()=>setTheme(root.dataset.theme==="dark"?"light":"dark")));
+const menuButton=document.querySelector(".menu-toggle"),nav=document.querySelector(".primary-nav");
+if(menuButton&&nav){menuButton.addEventListener("click",()=>{const open=nav.classList.toggle("is-open");menuButton.setAttribute("aria-expanded",String(open));menuButton.setAttribute("aria-label",open?"بستن منو":"باز کردن منو")});nav.addEventListener("click",event=>{if(event.target.closest("a")){nav.classList.remove("is-open");menuButton.setAttribute("aria-expanded","false")}})}
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{const value=button.getAttribute("data-copy")||"";try{await navigator.clipboard.writeText(value);notify("اطلاعات تماس کپی شد.")}catch(e){notify("کپی خودکار در این مرورگر در دسترس نیست؛ متن: "+value)}}));
+const filterButtons=[...document.querySelectorAll("[data-filter]")],portfolioItems=[...document.querySelectorAll("[data-category]")];
+filterButtons.forEach(button=>button.addEventListener("click",()=>{const filter=button.dataset.filter;filterButtons.forEach(item=>{const active=item===button;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",String(active))});portfolioItems.forEach(item=>{item.hidden=filter!=="all"&&item.dataset.category!==filter})}));
+const calc=document.querySelector("[data-calculator]");
+if(calc){
+ const service=calc.querySelector("[data-calc-service]"),plan=calc.querySelector("[data-calc-plan]"),pages=calc.querySelector("[data-calc-pages]"),volume=calc.querySelector("[data-calc-volume]"),complexity=calc.querySelector("[data-calc-complexity]"),estimate=calc.querySelector("[data-estimate]"),note=calc.querySelector("[data-estimate-note]"),webFields=calc.querySelector("[data-website-fields]"),volumeFields=calc.querySelector("[data-volume-fields]");
+ const fmt=n=>new Intl.NumberFormat("fa-IR").format(Math.round(n*10)/10);
+ const ranges={website:{starter:[14,20],pro:[28,42],custom:[55,85]},brand:{starter:[3,6]},social:{starter:[8,12]},video:{starter:[.8,1.8]},motion:{starter:[3,7]},banner:{starter:[.35,.8]},ads:{starter:[8,15]}};
+ function update(){
+  const type=service.value,scale=Number(complexity.value||1),qty=Math.max(1,Math.min(100,Number(volume?.value||1)));let low=0,high=0,description="";
+  if(type==="website"){
+   const selected=plan.value||"pro",base=ranges.website[selected];low=base[0];high=base[1];const extra=Math.max(0,Math.min(40,Number(pages.value||1))-({starter:4,pro:8,custom:12}[selected]));low+=extra*1.2;high+=extra*2;
+   const extras={shop:[8,15],cms:[4,8],booking:[3,6],payment:[2,4]};calc.querySelectorAll("[data-calc-extra]:checked").forEach(box=>{low+=extras[box.value][0];high+=extras[box.value][1]});
+   description="پلن "+({starter:"اقتصادی",pro:"حرفه‌ای",custom:"اختصاصی"}[selected])+"؛ "+fmt(Number(pages.value||1))+" صفحه";
+  }else{
+   const base=ranges[type].starter;low=base[0];high=base[1];
+   if(type==="banner"||type==="video"||type==="motion") {low*=qty;high*=qty}
+   if(type==="social"||type==="ads") description="تعرفه یک ماه؛ بودجه تبلیغات جداست";
+   else if(type==="banner")description=fmt(qty)+" طرح";
+   else if(type==="video")description=fmt(qty)+" ویدئو";
+   else if(type==="motion")description=fmt(qty)+" خروجی موشن";
+   else description="سطح پایه خدمت؛ دامنه خروجی در قرارداد مشخص می‌شود";
+  }
+  low*=scale;high*=scale;estimate.textContent=fmt(low)+" تا "+fmt(high)+" میلیون تومان";note.textContent=description+" · پیچیدگی "+(scale===1?"ساده":scale===1.2?"متوسط":"زیاد");
+ }
+ function updateFields(){const website=service.value==="website";webFields.hidden=!website;volumeFields.hidden=website;update()}
+ [service,plan,pages,volume,complexity].forEach(el=>el&&el.addEventListener("input",update));calc.querySelectorAll("[data-calc-extra]").forEach(el=>el.addEventListener("change",update));service.addEventListener("change",updateFields);updateFields();
+}
+const form=document.querySelector("[data-inquiry-form]");
+if(form){
+ let step=1;const panels=[...form.querySelectorAll("[data-step]")],progress=form.querySelector("[data-progress-bar]"),label=form.querySelector("[data-step-label]"),feedback=form.querySelector("[data-form-feedback]");
+ function showStep(next){step=next;panels.forEach(panel=>panel.hidden=Number(panel.dataset.step)!==step);progress.style.width=step===1?"50%":"100%";label.textContent=step===1?"مرحله ۱ از ۲ · مشخصات و نوع خدمت":"مرحله ۲ از ۲ · جزئیات پروژه";feedback.textContent="";if(step===2)form.querySelector('[name="budget"]').focus()}
+ form.querySelector("[data-next]").addEventListener("click",()=>{const required=[...panels[0].querySelectorAll("[required]")];const invalid=required.find(el=>!el.checkValidity());if(invalid){invalid.reportValidity();return}showStep(2)});
+ form.querySelector("[data-back]").addEventListener("click",()=>showStep(1));
+ form.addEventListener("submit",event=>{event.preventDefault();const data=new FormData(form);const fields=[["نام",data.get("name")],["کسب‌وکار",data.get("business")],["راه ارتباطی",data.get("reply")],["خدمت",data.get("service")],["بودجه",data.get("budget")],["زمان",data.get("timeline")],["توضیحات",data.get("details")]];const body=fields.map(([key,value])=>key+": "+(value||"ثبت نشده")).join("\n");const subject=encodeURIComponent("درخواست همکاری جدید با NOX");const mailBody=encodeURIComponent(body);feedback.textContent="درخواست آماده شد. برنامه ایمیل برای ارسال باز می‌شود؛ تا زمان ارسال، این صفحه اطلاعاتی ذخیره نمی‌کند.";window.location.href="mailto:majuhesam@gmail.com?subject="+subject+"&body="+mailBody});
+ const params=new URLSearchParams(location.search);const requested=params.get("service");if(requested==="website")form.querySelector('[name="service"]').value="طراحی وب‌سایت";
+}
 })();

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://noxsite.majun3021.workers.dev/sitemap.xml
