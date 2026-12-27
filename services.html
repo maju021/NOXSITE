@@ -69,7 +69,7 @@
  <div class="container calculator-layout">
   <div><span class="eyebrow">ESTIMATE TOOL</span><h2>محاسبه‌گر برآورد اولیه</h2><p class="body-copy">نوع خدمت، حجم کار و سطح پیچیدگی را انتخاب کن. خروجی، بازه پیشنهادی اولیه است و پس از بررسی نیازمندی‌ها قطعی می‌شود.</p><p class="note">این اعداد پیش‌نویس‌اند و تا زمان تأیید هزینه زمانی تیم، دستمزد اجرا و حاشیه سود، نباید به‌عنوان تعهد فروش استفاده شوند.</p></div>
   <form class="calculator" data-calculator>
-   <label>نوع خدمت<select name="service" data-calc-service><option value="website">طراحی وب‌سایت</option><option value="brand">لوگو و هویت بصری</option><option value="social">مدیریت شبکه‌های اجتماعی</option><option value="video">تدوین ویدئو</option><option value="motion">موشن‌گرافیک</option><option value="banner">بنر تبلیغاتی</option><option value="ads">مدیریت تبلیغات</option></select></label>
+   <label>نوع خدمت<select name="service" data-calc-service><option value="website">طراحی وب‌سایت</option><option value="brand">لوگو و هویت بصری</option><option value="social">مدیریت شبکه‌های اجتماعی</option><option value="video">تدوین ویدئو</option><option value="motion">موشن‌گرافیک</option><option value="banner">بنر تبلیغاتی</option><option value="ads">مدیریت تبلیغات</option><option value="support">پشتیبانی وب‌سایت</option></select></label>
    <div class="calc-fields" data-website-fields>
     <label>سطح پروژه<select name="plan" data-calc-plan><option value="starter">اقتصادی</option><option value="pro" selected>حرفه‌ای</option><option value="custom">اختصاصی</option></select></label>
     <label>تعداد صفحات<input name="pages" type="number" min="1" max="40" value="8" data-calc-pages></label>
@@ -78,7 +78,8 @@
     <label class="check-label"><input type="checkbox" value="booking" data-calc-extra="booking"> رزرو یا نوبت‌دهی</label>
     <label class="check-label"><input type="checkbox" value="payment" data-calc-extra="payment"> اتصال درگاه پرداخت</label>
    </div>
-   <div class="calc-fields" data-volume-fields hidden><label>حجم / تعداد خروجی<input name="volume" type="number" min="1" max="100" value="1" data-calc-volume></label></div>
+   <div class="calc-fields" data-service-plan-wrap hidden><label>سطح خدمت<select name="servicePlan" data-service-plan></select></label></div>
+   <div class="calc-fields" data-volume-fields hidden><label>تعداد خروجی<input name="volume" type="number" min="1" max="100" value="1" data-calc-volume></label></div>
    <label>پیچیدگی پروژه<select name="complexity" data-calc-complexity><option value="1">ساده</option><option value="1.2" selected>متوسط</option><option value="1.4">پیچیده</option></select></label>
    <div class="estimate-result" aria-live="polite"><small>برآورد اولیه</small><strong data-estimate>۲۸ تا ۴۲ میلیون تومان</strong><span data-estimate-note>برای پلن حرفه‌ای با ۸ صفحه</span></div>
    <p class="calc-disclaimer">برآورد جایگزین پیش‌فاکتور نیست. موارد خارج از محدوده، مالیات احتمالی و هزینه سرویس‌های ثالث جداگانه بررسی می‌شوند.</p>
